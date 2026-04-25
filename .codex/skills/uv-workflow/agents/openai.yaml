@@ -1,0 +1,4 @@
+interface:
+  display_name: "uv Workflow"
+  short_description: "Use uv for Python project workflows"
+  default_prompt: "Use $uv-workflow to create a Python project and run its tests with uv."

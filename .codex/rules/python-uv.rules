@@ -1,0 +1,221 @@
+# Project policy: Python execution and dependency mutation must go through uv
+# so commands use the project-local environment and metadata.
+PYTHON_LAUNCHERS = [
+    "python",
+    "python.exe",
+    "python3",
+    "python3.exe",
+    "python3.10",
+    "python3.10.exe",
+    "python3.11",
+    "python3.11.exe",
+    "python3.12",
+    "python3.12.exe",
+    "python3.13",
+    "python3.13.exe",
+    "py",
+    "py.exe",
+]
+
+PIP_LAUNCHERS = [
+    "pip",
+    "pip.exe",
+    "pip3",
+    "pip3.exe",
+]
+
+POETRY_MUTATION_COMMANDS = [
+    "add",
+    "remove",
+    "install",
+    "update",
+    "lock",
+]
+
+PIPENV_MUTATION_COMMANDS = [
+    "install",
+    "uninstall",
+    "update",
+    "sync",
+    "lock",
+]
+
+prefix_rule(
+    pattern = [PYTHON_LAUNCHERS],
+    decision = "forbidden",
+    justification = "Direct Python execution is forbidden in this repo. Use `uv run python ...` or another `uv run ...` command so the project environment is used.",
+    match = [
+        "python .\\tool.py",
+        "python.exe .\\tool.py",
+        "python3 -m pytest",
+        "python3.13 -m pytest",
+        "py -m pytest",
+        "py.exe .\\tool.py",
+    ],
+    not_match = [
+        "uv run python .\\tool.py",
+        "uv run python -m pytest",
+        "uv run pytest",
+    ],
+)
+
+prefix_rule(
+    pattern = ["uvx", "pytest"],
+    decision = "forbidden",
+    justification = "`uvx pytest` runs outside the project environment. Use `uv run pytest` instead.",
+    match = [
+        "uvx pytest",
+        "uvx pytest tests",
+        "uvx pytest -q",
+    ],
+    not_match = [
+        "uv run pytest",
+        "uvx ruff check .",
+    ],
+)
+
+# Codex prefix rules are exact-prefix matches, so enumerate the pytest command
+# shapes agents commonly produce. Do not pass --basetemp in pytest commands;
+# rely on the repository pytest configuration instead.
+prefix_rule(
+    pattern = ["uv", "run", "pytest", "--basetemp"],
+    decision = "forbidden",
+    justification = "Do not pass `--basetemp` in pytest commands. Use the repository pytest configuration instead.",
+    match = [
+        "uv run pytest --basetemp .tmp\\pytest",
+    ],
+    not_match = [
+        "uv run pytest",
+        "uv run pytest tests -q",
+    ],
+)
+
+prefix_rule(
+    pattern = ["uv", "run", "pytest", "tests", "--basetemp"],
+    decision = "forbidden",
+    justification = "Do not pass `--basetemp` in pytest commands. Use the repository pytest configuration instead.",
+    match = [
+        "uv run pytest tests --basetemp .tmp\\pytest",
+    ],
+    not_match = [
+        "uv run pytest tests",
+        "uv run pytest tests -q",
+    ],
+)
+
+prefix_rule(
+    pattern = ["uv", "run", "pytest", "tests", "-q", "--basetemp"],
+    decision = "forbidden",
+    justification = "Do not pass `--basetemp` in pytest commands. Use the repository pytest configuration instead.",
+    match = [
+        "uv run pytest tests -q --basetemp .tmp\\pytest -p no:cacheprovider",
+    ],
+    not_match = [
+        "uv run pytest tests -q",
+        "uv run pytest tests -q -p no:cacheprovider",
+    ],
+)
+
+prefix_rule(
+    pattern = ["uv", "run", "python", "-m", "pytest", "--basetemp"],
+    decision = "forbidden",
+    justification = "Do not pass `--basetemp` in pytest commands. Use the repository pytest configuration instead.",
+    match = [
+        "uv run python -m pytest --basetemp .tmp\\pytest",
+    ],
+    not_match = [
+        "uv run python -m pytest",
+        "uv run python -m pytest tests -q",
+    ],
+)
+
+prefix_rule(
+    pattern = ["uv", "run", "python", "-m", "pytest", "tests", "--basetemp"],
+    decision = "forbidden",
+    justification = "Do not pass `--basetemp` in pytest commands. Use the repository pytest configuration instead.",
+    match = [
+        "uv run python -m pytest tests --basetemp .tmp\\pytest",
+    ],
+    not_match = [
+        "uv run python -m pytest tests",
+        "uv run python -m pytest tests -q",
+    ],
+)
+
+prefix_rule(
+    pattern = ["uv", "run", "python", "-m", "pytest", "tests", "-q", "--basetemp"],
+    decision = "forbidden",
+    justification = "Do not pass `--basetemp` in pytest commands. Use the repository pytest configuration instead.",
+    match = [
+        "uv run python -m pytest tests -q --basetemp .tmp\\pytest -p no:cacheprovider",
+    ],
+    not_match = [
+        "uv run python -m pytest tests -q",
+        "uv run python -m pytest tests -q -p no:cacheprovider",
+    ],
+)
+
+prefix_rule(
+    pattern = [PIP_LAUNCHERS, "install"],
+    decision = "forbidden",
+    justification = "Do not install project dependencies with pip in this repo. Use `uv add <package>` for dependency changes or `uv sync` to reproduce the locked environment.",
+    match = [
+        "pip install requests",
+        "pip.exe install requests",
+        "pip3 install -r requirements.txt",
+    ],
+    not_match = [
+        "uv add requests",
+        "uv sync",
+    ],
+)
+
+prefix_rule(
+    pattern = ["uv", "pip", "install"],
+    decision = "forbidden",
+    justification = "`uv pip install` bypasses project dependency metadata. Use `uv add <package>` for dependency changes or `uv sync` to reproduce the locked environment.",
+    match = [
+        "uv pip install requests",
+        "uv pip install -r requirements.txt",
+    ],
+    not_match = [
+        "uv add requests",
+        "uv sync",
+    ],
+)
+
+prefix_rule(
+    pattern = ["poetry", POETRY_MUTATION_COMMANDS],
+    decision = "forbidden",
+    justification = "This repo uses uv for Python dependency management. Use `uv add`, `uv remove`, `uv lock`, or `uv sync` instead of Poetry mutation commands.",
+    match = [
+        "poetry add requests",
+        "poetry remove requests",
+        "poetry install",
+        "poetry update",
+        "poetry lock",
+    ],
+    not_match = [
+        "poetry show",
+        "uv add requests",
+        "uv sync",
+    ],
+)
+
+prefix_rule(
+    pattern = ["pipenv", PIPENV_MUTATION_COMMANDS],
+    decision = "forbidden",
+    justification = "This repo uses uv for Python dependency management. Use `uv add`, `uv remove`, `uv lock`, or `uv sync` instead of Pipenv mutation commands.",
+    match = [
+        "pipenv install requests",
+        "pipenv uninstall requests",
+        "pipenv update",
+        "pipenv sync",
+        "pipenv lock",
+    ],
+    not_match = [
+        "pipenv graph",
+        "uv add requests",
+        "uv sync",
+    ],
+)

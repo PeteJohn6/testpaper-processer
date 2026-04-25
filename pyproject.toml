@@ -1,0 +1,19 @@
+[project]
+name = "testpaper-processer"
+version = "0.1.0"
+description = "Document IR tooling for high school English learning materials."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = ["jsonschema>=4.23.0", "pytest>=8.0.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra"]
+cache_dir = ".pytest_cache"
