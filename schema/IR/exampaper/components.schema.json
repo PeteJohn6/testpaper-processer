@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exam Paper IR Components",
+  "$defs": {
+    "single_select_options": {
+      "$comment": "JSON Schema uniqueItems cannot enforce uniqueness by option label alone.",
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/option" }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "content"],
+      "properties": {
+        "label": { "$ref": "common.schema.json#/$defs/non_empty_string" },
+        "content": { "$ref": "common.schema.json#/$defs/non_empty_string" }
+      }
+    }
+  }
+}

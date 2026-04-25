@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exam Paper IR Single Choice Question",
+  "$ref": "#/$defs/single_choice_question",
+  "$defs": {
+    "single_choice_question": {
+      "allOf": [
+        { "$ref": "../common.schema.json#/$defs/question_base_number" },
+        {
+          "type": "object",
+          "required": ["type", "number", "content"],
+          "properties": {
+            "type": { "const": "single_choice" },
+            "content": { "$ref": "#/$defs/single_choice_content" }
+          }
+        }
+      ]
+    },
+    "single_choice_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stem", "options"],
+      "properties": {
+        "instruction": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "stem": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "options": { "$ref": "../components.schema.json#/$defs/single_select_options" }
+      }
+    }
+  }
+}

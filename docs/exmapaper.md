@@ -206,3 +206,29 @@ exam_paper
 ## 6. 答案与解析
 
 试卷 IR 不保存正确答案。答案、解析、评分细则应进入独立的 `answer_key`、`answer_analysis` 或 rubric 文件。
+
+## 7. JSON Schema 实现说明
+
+`schema/IR/exampaper/exampaper.schema.json` 是本文档和各题型文档的 JSON Schema 入口实现。
+
+Schema 文件按以下边界组织：
+
+- `exampaper.schema.json`：根对象、`exam_paper` / `section` / `subsection` 结构，以及题型分发。
+- `common.schema.json`：共享基础类型、计分规则、题目外壳和作答限制。
+- `components.schema.json`：跨题型复用组件。
+- `question-types/*.schema.json`：每个支持的 `question.type` 对应一个 schema 文件。
+
+Schema 当前校验：
+
+- 公共 `exam_paper` / `section` / `subsection` / `question` 结构。
+- 当前 7 个题型。
+- 各题型必需字段和不应出现的字段。
+- 非空文本、正整数题号、正分值和空格标记等基础约束。
+
+以下规则保留给语义校验器处理，不依赖纯 JSON Schema 表达：
+
+- `content.items[].number` 必须落在父级 `question.number` 或 `question.numbers` 范围内。
+- `source_material` 中的空格标记必须与 `content.items[].number` 匹配。
+- 同一选项集合内的 `label` 不应重复。
+- `allowed_option_labels` 必须是 `option_bank[].label` 的子集。
+- 写作字数限制同时存在 `min` 和 `max` 时，`min` 应小于或等于 `max`。

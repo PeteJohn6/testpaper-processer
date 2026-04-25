@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exam Paper IR Grammar Gap Question",
+  "$ref": "#/$defs/grammar_gap_question",
+  "$defs": {
+    "grammar_gap_question": {
+      "allOf": [
+        { "$ref": "../common.schema.json#/$defs/question_base_numbers" },
+        {
+          "$comment": "The set of blank placeholders should match content.items[].number and be contained in question.numbers.",
+          "type": "object",
+          "properties": {
+            "type": { "const": "grammar_gap" },
+            "content": { "$ref": "#/$defs/grammar_gap_content" }
+          }
+        }
+      ]
+    },
+    "grammar_gap_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_material", "items"],
+      "properties": {
+        "instruction": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "source_title": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "source_material": { "$ref": "../common.schema.json#/$defs/blank_source_material" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/grammar_gap_item" }
+        }
+      }
+    },
+    "grammar_gap_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number"],
+      "properties": {
+        "number": { "$ref": "../common.schema.json#/$defs/question_number" },
+        "prompt_word": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "answer_constraints": { "$ref": "../common.schema.json#/$defs/answer_constraints" }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exam Paper IR Short Answer Question",
+  "$ref": "#/$defs/short_answer_question",
+  "$defs": {
+    "short_answer_question": {
+      "allOf": [
+        { "$ref": "../common.schema.json#/$defs/question_base_numbers" },
+        {
+          "$comment": "Each item number should be contained in question.numbers; enforce this with semantic validators if needed.",
+          "type": "object",
+          "properties": {
+            "type": { "const": "short_answer" },
+            "content": { "$ref": "#/$defs/short_answer_content" }
+          }
+        }
+      ]
+    },
+    "short_answer_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items"],
+      "properties": {
+        "instruction": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "source_title": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "source_material": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/short_answer_item" }
+        }
+      }
+    },
+    "short_answer_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "stem"],
+      "properties": {
+        "number": { "$ref": "../common.schema.json#/$defs/question_number" },
+        "stem": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "answer_constraints": { "$ref": "../common.schema.json#/$defs/answer_constraints" }
+      }
+    }
+  }
+}
