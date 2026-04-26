@@ -7,9 +7,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_DIR = ROOT / "schema" / "IR"
 EXAM_PAPER_SCHEMA = SCHEMA_DIR / "containers" / "exam_paper.schema.json"
-QUESTION_SCHEMA = SCHEMA_DIR / "question.schema.json"
+QUESTION_SCHEMA = SCHEMA_DIR / "question" / "question.schema.json"
+ANSWER_EXPLANATION_SCHEMA = SCHEMA_DIR / "question" / "question_answer_explanation.schema.json"
+LANGUAGE_ANALYSIS_SCHEMA = SCHEMA_DIR / "question" / "question_language_analysis.schema.json"
 SCHEMAS = sorted(SCHEMA_DIR.rglob("*.schema.json"))
-EXAMPLES = sorted((ROOT / "exmaple").glob("*.json"))
+EXAM_PAPER_EXAMPLES = sorted((ROOT / "exmaple").glob("exampaper*.json"))
+ANSWER_EXPLANATION_EXAMPLES = sorted((ROOT / "exmaple").glob("answer_explanation*.json"))
+LANGUAGE_ANALYSIS_EXAMPLES = sorted((ROOT / "exmaple").glob("language_analysis*.json"))
 
 
 def run_check_jsonschema(*args: str) -> None:
@@ -47,13 +51,35 @@ def test_ir_schemas_are_valid_json_schema() -> None:
 
 
 def test_exampaper_examples_match_schema() -> None:
-    assert EXAMPLES, "expected at least one exam paper example"
+    assert EXAM_PAPER_EXAMPLES, "expected at least one exam paper example"
     run_check_jsonschema(
         "--schemafile",
         str(EXAM_PAPER_SCHEMA),
         "--base-uri",
         EXAM_PAPER_SCHEMA.as_uri(),
-        *(str(path) for path in EXAMPLES),
+        *(str(path) for path in EXAM_PAPER_EXAMPLES),
+    )
+
+
+def test_answer_explanation_examples_match_schema() -> None:
+    assert ANSWER_EXPLANATION_EXAMPLES, "expected at least one answer explanation example"
+    run_check_jsonschema(
+        "--schemafile",
+        str(ANSWER_EXPLANATION_SCHEMA),
+        "--base-uri",
+        ANSWER_EXPLANATION_SCHEMA.as_uri(),
+        *(str(path) for path in ANSWER_EXPLANATION_EXAMPLES),
+    )
+
+
+def test_language_analysis_examples_match_schema() -> None:
+    assert LANGUAGE_ANALYSIS_EXAMPLES, "expected at least one language analysis example"
+    run_check_jsonschema(
+        "--schemafile",
+        str(LANGUAGE_ANALYSIS_SCHEMA),
+        "--base-uri",
+        LANGUAGE_ANALYSIS_SCHEMA.as_uri(),
+        *(str(path) for path in LANGUAGE_ANALYSIS_EXAMPLES),
     )
 
 
@@ -80,7 +106,7 @@ def test_standalone_question_item_matches_schema(tmp_path: Path) -> None:
     )
 
 
-def test_question_ref_instance_matches_schema(tmp_path: Path) -> None:
+def test_question_id_instance_matches_schema(tmp_path: Path) -> None:
     paper = {
         "exam_paper": {
             "metadata": {"subject": "english"},
@@ -93,7 +119,7 @@ def test_question_ref_instance_matches_schema(tmp_path: Path) -> None:
                             "title": "第一节",
                             "questions": [
                                 {
-                                    "question_ref": "q-single-choice-1",
+                                    "question_id": "q-single-choice-1",
                                     "number": 1,
                                     "score": {"per_item": 1, "total": 1},
                                 }
@@ -111,6 +137,50 @@ def test_question_ref_instance_matches_schema(tmp_path: Path) -> None:
         "--base-uri",
         EXAM_PAPER_SCHEMA.as_uri(),
         write_temp_json(tmp_path, "paper.json", paper),
+    )
+
+
+def test_inline_question_instance_matches_schema(tmp_path: Path) -> None:
+    paper = {
+        "exam_paper": {
+            "metadata": {"subject": "english"},
+            "notices": [],
+            "sections": [
+                {
+                    "title": "第一部分",
+                    "subsections": [
+                        {
+                            "title": "第一节",
+                            "questions": [
+                                {
+                                    "question_id": "q-single-choice-inline",
+                                    "question_item": {
+                                        "id": "q-single-choice-inline",
+                                        "type": "single_choice",
+                                        "content": {
+                                            "stem": "Choose the best answer.",
+                                            "options": [
+                                                {"label": "A", "content": "A"},
+                                                {"label": "B", "content": "B"},
+                                            ],
+                                        },
+                                    },
+                                    "number": 1,
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        }
+    }
+
+    run_check_jsonschema(
+        "--schemafile",
+        str(EXAM_PAPER_SCHEMA),
+        "--base-uri",
+        EXAM_PAPER_SCHEMA.as_uri(),
+        write_temp_json(tmp_path, "inline-paper.json", paper),
     )
 
 
@@ -151,5 +221,114 @@ def test_legacy_inline_question_shape_is_rejected(tmp_path: Path) -> None:
         "--base-uri",
         EXAM_PAPER_SCHEMA.as_uri(),
         write_temp_json(tmp_path, "legacy-paper.json", paper),
+    )
+    assert result.returncode != 0, result.stdout
+
+
+def test_legacy_question_ref_instance_is_rejected(tmp_path: Path) -> None:
+    paper = {
+        "exam_paper": {
+            "metadata": {"subject": "english"},
+            "notices": [],
+            "sections": [
+                {
+                    "title": "第一部分",
+                    "subsections": [
+                        {
+                            "title": "第一节",
+                            "questions": [
+                                {
+                                    "question_ref": "q-single-choice-1",
+                                    "number": 1,
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        }
+    }
+
+    result = run_check_jsonschema_result(
+        "--schemafile",
+        str(EXAM_PAPER_SCHEMA),
+        "--base-uri",
+        EXAM_PAPER_SCHEMA.as_uri(),
+        write_temp_json(tmp_path, "legacy-ref-paper.json", paper),
+    )
+    assert result.returncode != 0, result.stdout
+
+
+def test_answer_explanation_rejects_embedded_question_content(tmp_path: Path) -> None:
+    answer_explanation = {
+        "answer_explanation": {
+            "items": [
+                {
+                    "target": {"question_id": "q-single-choice-1"},
+                    "standard_answers": ["A"],
+                    "stem": "Which option is correct?",
+                }
+            ]
+        }
+    }
+
+    result = run_check_jsonschema_result(
+        "--schemafile",
+        str(ANSWER_EXPLANATION_SCHEMA),
+        "--base-uri",
+        ANSWER_EXPLANATION_SCHEMA.as_uri(),
+        write_temp_json(tmp_path, "bad-answer-explanation.json", answer_explanation),
+    )
+    assert result.returncode != 0, result.stdout
+
+
+def test_language_analysis_rejects_question_binding(tmp_path: Path) -> None:
+    language_analysis = {
+        "language_analysis": {
+            "entries": [
+                {
+                    "type": "key_vocabulary",
+                    "target": {
+                        "source_id": "src-expedition-entomology",
+                        "fragment_id": "s1",
+                    },
+                    "term": "expedition",
+                    "explanation": "A journey made for a particular purpose.",
+                    "question_type": "reading_single_choice",
+                }
+            ]
+        }
+    }
+
+    result = run_check_jsonschema_result(
+        "--schemafile",
+        str(LANGUAGE_ANALYSIS_SCHEMA),
+        "--base-uri",
+        LANGUAGE_ANALYSIS_SCHEMA.as_uri(),
+        write_temp_json(tmp_path, "bad-language-analysis.json", language_analysis),
+    )
+    assert result.returncode != 0, result.stdout
+
+
+def test_language_analysis_requires_fragment_target(tmp_path: Path) -> None:
+    language_analysis = {
+        "language_analysis": {
+            "entries": [
+                {
+                    "type": "key_phrase",
+                    "target": {"source_id": "src-expedition-entomology"},
+                    "phrase": "be designed for",
+                    "explanation": "To be made for a particular purpose.",
+                }
+            ]
+        }
+    }
+
+    result = run_check_jsonschema_result(
+        "--schemafile",
+        str(LANGUAGE_ANALYSIS_SCHEMA),
+        "--base-uri",
+        LANGUAGE_ANALYSIS_SCHEMA.as_uri(),
+        write_temp_json(tmp_path, "missing-fragment-language-analysis.json", language_analysis),
     )
     assert result.returncode != 0, result.stdout

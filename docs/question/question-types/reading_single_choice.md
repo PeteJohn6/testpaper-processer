@@ -20,9 +20,21 @@
   "type": "reading_single_choice",
   "content": {
     "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出最佳选项。",
-    "source_material": "Expedition Entomology is a programme designed for students...",
+    "source_material": {
+      "id": "src-expedition-entomology",
+      "title": "Expedition Entomology",
+      "text": "Expedition Entomology is a programme designed for students...",
+      "fragments": [
+        {
+          "id": "s1",
+          "kind": "sentence",
+          "text": "Expedition Entomology is a programme designed for students..."
+        }
+      ]
+    },
     "items": [
       {
+        "id": "q1",
         "stem": "Who is Expedition Entomology most suitable for?",
         "options": [
           {
@@ -44,6 +56,7 @@
         ]
       },
       {
+        "id": "q2",
         "stem": "What will participants probably do?",
         "options": [
           {
@@ -86,9 +99,9 @@
 | 字段 | 类型 | 必需 | 说明 |
 | --- | --- | --- | --- |
 | `instruction` | string | 否 | 作答说明；没有独立说明时可省略 |
-| `source_title` | string | 否 | 材料标题；无标题时省略 |
-| `source_material` | string | 是 | 阅读材料内容；多段材料用空行 `\n\n` 分隔 |
+| `source_material` | object | 是 | 阅读材料来源对象；标题写入 `source_material.title`，正文写入 `source_material.text` |
 | `items` | array | 是 | 材料下的有序单选作答点 |
+| `items[].id` | string | 是 | 当前作答点稳定标识，用于答案解析定位 |
 | `items[].stem` | string | 是 | 作答点题干 |
 | `items[].options` | array | 是 | 当前作答点自己的单选选项组 |
 
@@ -100,8 +113,9 @@
 
 - `type` 必须是 `reading_single_choice`。
 - `content.instruction` 如存在，应是非空文本。
-- `content.source_material` 应是非空文本。
+- `content.source_material.text` 应是非空文本。
 - `content.items` 应是非空数组。
+- 每个 `content.items[].id` 应是当前题目内容内唯一的非空标识。
 - 每个 `content.items[].stem` 应是非空文本。
 - 每个 `content.items[].options` 必须符合 `single_select_options` 组件规则。
 - `content` 不应包含 `option_bank`。

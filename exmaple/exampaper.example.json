@@ -22,6 +22,7 @@
             },
             "questions": [
               {
+                "question_id": "q-single-choice-1",
                 "question_item": {
                   "id": "q-single-choice-1",
                   "type": "single_choice",
@@ -61,15 +62,32 @@
             },
             "questions": [
               {
+                "question_id": "q-reading-single-choice-21-23",
                 "question_item": {
                   "id": "q-reading-single-choice-21-23",
                   "type": "reading_single_choice",
                   "content": {
                     "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出最佳选项。",
-                    "source_title": "Expedition Entomology",
-                    "source_material": "Expedition Entomology is a programme designed for students who want to explore insects in the field.",
+                    "source_material": {
+                      "id": "src-expedition-entomology",
+                      "title": "Expedition Entomology",
+                      "text": "Expedition Entomology is a programme designed for students who want to explore insects in the field. Participants spend mornings observing insects outdoors and afternoons recording what they have found.",
+                      "fragments": [
+                        {
+                          "id": "s1",
+                          "kind": "sentence",
+                          "text": "Expedition Entomology is a programme designed for students who want to explore insects in the field."
+                        },
+                        {
+                          "id": "s2",
+                          "kind": "sentence",
+                          "text": "Participants spend mornings observing insects outdoors and afternoons recording what they have found."
+                        }
+                      ]
+                    },
                     "items": [
                       {
+                        "id": "q21",
                         "stem": "Who is Expedition Entomology most suitable for?",
                         "options": [
                           {
@@ -91,6 +109,7 @@
                         ]
                       },
                       {
+                        "id": "q22",
                         "stem": "What will participants probably do?",
                         "options": [
                           {
@@ -112,6 +131,7 @@
                         ]
                       },
                       {
+                        "id": "q23",
                         "stem": "What is the text mainly about?",
                         "options": [
                           {
@@ -152,13 +172,29 @@
             },
             "questions": [
               {
+                "question_id": "q-shared-option-gap-filling-36-40",
                 "question_item": {
                   "id": "q-shared-option-gap-filling-36-40",
                   "type": "shared_option_gap_filling",
                   "content": {
                     "instruction": "根据短文内容，从短文后的选项中选出能填入空白处的最佳选项。选项中有两项为多余选项。",
-                    "source_title": "How to Build Better Habits",
-                    "source_material": "Building better habits is not only about willpower. {{blank:gap36}}\n\nA clear plan can make the process easier. {{blank:gap37}}\n\nYour surroundings also shape your choices. {{blank:gap38}}\n\nProgress is easier to see when you record it. {{blank:gap39}}\n\nFinally, review your habit every week. {{blank:gap40}}",
+                    "source_material": {
+                      "id": "src-better-habits",
+                      "title": "How to Build Better Habits",
+                      "text": "Building better habits is not only about willpower. {{blank:gap36}}\n\nA clear plan can make the process easier. {{blank:gap37}}\n\nYour surroundings also shape your choices. {{blank:gap38}}\n\nProgress is easier to see when you record it. {{blank:gap39}}\n\nFinally, review your habit every week. {{blank:gap40}}",
+                      "fragments": [
+                        {
+                          "id": "s1",
+                          "kind": "sentence",
+                          "text": "Building better habits is not only about willpower."
+                        },
+                        {
+                          "id": "s2",
+                          "kind": "sentence",
+                          "text": "A clear plan can make the process easier."
+                        }
+                      ]
+                    },
                     "option_bank": [
                       {
                         "label": "A",
@@ -191,64 +227,24 @@
                     ],
                     "items": [
                       {
-                        "blank_ref": "gap36",
-                        "allowed_option_labels": [
-                          "A",
-                          "B",
-                          "C",
-                          "D",
-                          "E",
-                          "F",
-                          "G"
-                        ]
+                        "id": "gap36",
+                        "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
                       },
                       {
-                        "blank_ref": "gap37",
-                        "allowed_option_labels": [
-                          "A",
-                          "B",
-                          "C",
-                          "D",
-                          "E",
-                          "F",
-                          "G"
-                        ]
+                        "id": "gap37",
+                        "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
                       },
                       {
-                        "blank_ref": "gap38",
-                        "allowed_option_labels": [
-                          "A",
-                          "B",
-                          "C",
-                          "D",
-                          "E",
-                          "F",
-                          "G"
-                        ]
+                        "id": "gap38",
+                        "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
                       },
                       {
-                        "blank_ref": "gap39",
-                        "allowed_option_labels": [
-                          "A",
-                          "B",
-                          "C",
-                          "D",
-                          "E",
-                          "F",
-                          "G"
-                        ]
+                        "id": "gap39",
+                        "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
                       },
                       {
-                        "blank_ref": "gap40",
-                        "allowed_option_labels": [
-                          "A",
-                          "B",
-                          "C",
-                          "D",
-                          "E",
-                          "F",
-                          "G"
-                        ]
+                        "id": "gap40",
+                        "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
                       }
                     ]
                   }
@@ -276,15 +272,31 @@
             },
             "questions": [
               {
+                "question_id": "q-blank-choice-41-45",
                 "question_item": {
                   "id": "q-blank-choice-41-45",
                   "type": "blank_choice",
                   "content": {
                     "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出可以填入空白处的最佳选项。",
-                    "source_material": "I still remember the day when I first met Mr. Smith. He looked at me with a warm {{blank:b41}}. His words gave me {{blank:b42}}. Later, I learned to face each {{blank:b43}} with patience, to ask for {{blank:b44}} when needed, and to keep moving {{blank:b45}}.",
+                    "source_material": {
+                      "id": "src-first-meeting",
+                      "text": "I still remember the day when I first met Mr. Smith. He looked at me with a warm {{blank:b41}}. His words gave me {{blank:b42}}. Later, I learned to face each {{blank:b43}} with patience, to ask for {{blank:b44}} when needed, and to keep moving {{blank:b45}}.",
+                      "fragments": [
+                        {
+                          "id": "s1",
+                          "kind": "sentence",
+                          "text": "I still remember the day when I first met Mr. Smith."
+                        },
+                        {
+                          "id": "s2",
+                          "kind": "sentence",
+                          "text": "He looked at me with a warm {{blank:b41}}."
+                        }
+                      ]
+                    },
                     "items": [
                       {
-                        "blank_ref": "b41",
+                        "id": "b41",
                         "options": [
                           {
                             "label": "A",
@@ -305,7 +317,7 @@
                         ]
                       },
                       {
-                        "blank_ref": "b42",
+                        "id": "b42",
                         "options": [
                           {
                             "label": "A",
@@ -326,7 +338,7 @@
                         ]
                       },
                       {
-                        "blank_ref": "b43",
+                        "id": "b43",
                         "options": [
                           {
                             "label": "A",
@@ -347,7 +359,7 @@
                         ]
                       },
                       {
-                        "blank_ref": "b44",
+                        "id": "b44",
                         "options": [
                           {
                             "label": "A",
@@ -368,7 +380,7 @@
                         ]
                       },
                       {
-                        "blank_ref": "b45",
+                        "id": "b45",
                         "options": [
                           {
                             "label": "A",
@@ -409,22 +421,38 @@
             },
             "questions": [
               {
+                "question_id": "q-grammar-gap-56-60",
                 "question_item": {
                   "id": "q-grammar-gap-56-60",
                   "type": "grammar_gap",
                   "content": {
                     "instruction": "阅读下面短文，在空白处填入1个适当的单词或括号内单词的正确形式。",
-                    "source_material": "The city has become one of the most popular places {{blank:gram56}} tourists.\n\nMany visitors are deeply {{blank:gram57}} (impress) by its history. Local guides {{blank:gram58}} (offer) walks every weekend. The old market is {{blank:gram59}} busy that people arrive early. A new museum opened {{blank:gram60}} May.",
+                    "source_material": {
+                      "id": "src-city-history",
+                      "text": "The city has become one of the most popular places {{blank:gram56}} tourists.\n\nMany visitors are deeply {{blank:gram57}} (impress) by its history. Local guides {{blank:gram58}} (offer) walks every weekend. The old market is {{blank:gram59}} busy that people arrive early. A new museum opened {{blank:gram60}} May.",
+                      "fragments": [
+                        {
+                          "id": "s1",
+                          "kind": "sentence",
+                          "text": "The city has become one of the most popular places {{blank:gram56}} tourists."
+                        },
+                        {
+                          "id": "s2",
+                          "kind": "sentence",
+                          "text": "Many visitors are deeply {{blank:gram57}} (impress) by its history."
+                        }
+                      ]
+                    },
                     "items": [
                       {
-                        "blank_ref": "gram56",
+                        "id": "gram56",
                         "prompt_word": null,
                         "answer_constraints": {
                           "max_words": 1
                         }
                       },
                       {
-                        "blank_ref": "gram57",
+                        "id": "gram57",
                         "prompt_word": "impress",
                         "answer_constraints": {
                           "max_words": 1,
@@ -432,7 +460,7 @@
                         }
                       },
                       {
-                        "blank_ref": "gram58",
+                        "id": "gram58",
                         "prompt_word": "offer",
                         "answer_constraints": {
                           "max_words": 1,
@@ -440,14 +468,14 @@
                         }
                       },
                       {
-                        "blank_ref": "gram59",
+                        "id": "gram59",
                         "prompt_word": null,
                         "answer_constraints": {
                           "max_words": 1
                         }
                       },
                       {
-                        "blank_ref": "gram60",
+                        "id": "gram60",
                         "prompt_word": null,
                         "answer_constraints": {
                           "max_words": 1
@@ -492,15 +520,32 @@
             },
             "questions": [
               {
+                "question_id": "q-short-answer-61-63",
                 "question_item": {
                   "id": "q-short-answer-61-63",
                   "type": "short_answer",
                   "content": {
                     "instruction": "阅读下面短文，并根据短文内容回答问题。",
-                    "source_title": "A Meaningful Volunteer Experience",
-                    "source_material": "Last summer, I worked as a volunteer in a small village school. The students were curious and energetic.",
+                    "source_material": {
+                      "id": "src-volunteer-experience",
+                      "title": "A Meaningful Volunteer Experience",
+                      "text": "Last summer, I worked as a volunteer in a small village school. The students were curious and energetic.",
+                      "fragments": [
+                        {
+                          "id": "s1",
+                          "kind": "sentence",
+                          "text": "Last summer, I worked as a volunteer in a small village school."
+                        },
+                        {
+                          "id": "s2",
+                          "kind": "sentence",
+                          "text": "The students were curious and energetic."
+                        }
+                      ]
+                    },
                     "items": [
                       {
+                        "id": "q61",
                         "stem": "Why did the writer decide to volunteer in the village school?",
                         "answer_constraints": {
                           "max_words": 15,
@@ -508,6 +553,7 @@
                         }
                       },
                       {
+                        "id": "q62",
                         "stem": "What did the students enjoy most?",
                         "answer_constraints": {
                           "max_words": 15,
@@ -515,6 +561,7 @@
                         }
                       },
                       {
+                        "id": "q63",
                         "stem": "What did the writer learn from the experience?",
                         "answer_constraints": {
                           "max_words": 20,
@@ -541,6 +588,7 @@
             },
             "questions": [
               {
+                "question_id": "q-writing-66",
                 "question_item": {
                   "id": "q-writing-66",
                   "type": "writing",

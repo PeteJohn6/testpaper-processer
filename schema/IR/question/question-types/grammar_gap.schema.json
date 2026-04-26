@@ -9,7 +9,6 @@
       "required": ["source_material", "items"],
       "properties": {
         "instruction": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
-        "source_title": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
         "source_material": { "$ref": "../common.schema.json#/$defs/blank_source_material" },
         "items": {
           "type": "array",
@@ -21,9 +20,9 @@
     "grammar_gap_item": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["blank_ref"],
+      "required": ["id"],
       "properties": {
-        "blank_ref": { "$ref": "../common.schema.json#/$defs/blank_ref" },
+        "id": { "$ref": "../common.schema.json#/$defs/item_id" },
         "prompt_word": {
           "type": ["string", "null"],
           "minLength": 1

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language Analysis IR",
+  "description": "Companion structure for language analysis bound to source_material fragments, not to question type or answer points.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["language_analysis"],
+  "properties": {
+    "language_analysis": { "$ref": "#/$defs/language_analysis" }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analysis_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "fragment_id"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/non_empty_string" },
+        "fragment_id": { "$ref": "#/$defs/non_empty_string" }
+      }
+    },
+    "language_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/entry" }
+        }
+      }
+    },
+    "entry": {
+      "oneOf": [
+        { "$ref": "#/$defs/key_vocabulary_entry" },
+        { "$ref": "#/$defs/key_phrase_entry" },
+        { "$ref": "#/$defs/complex_sentence_entry" }
+      ]
+    },
+    "key_vocabulary_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "target", "term", "explanation"],
+      "properties": {
+        "type": { "const": "key_vocabulary" },
+        "target": { "$ref": "#/$defs/analysis_target" },
+        "term": { "$ref": "#/$defs/non_empty_string" },
+        "part_of_speech": { "$ref": "#/$defs/non_empty_string" },
+        "explanation": { "$ref": "#/$defs/non_empty_string" },
+        "example": { "$ref": "#/$defs/non_empty_string" }
+      }
+    },
+    "key_phrase_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "target", "phrase", "explanation"],
+      "properties": {
+        "type": { "const": "key_phrase" },
+        "target": { "$ref": "#/$defs/analysis_target" },
+        "phrase": { "$ref": "#/$defs/non_empty_string" },
+        "explanation": { "$ref": "#/$defs/non_empty_string" },
+        "usage_note": { "$ref": "#/$defs/non_empty_string" }
+      }
+    },
+    "complex_sentence_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "target", "sentence", "analysis"],
+      "properties": {
+        "type": { "const": "complex_sentence" },
+        "target": { "$ref": "#/$defs/analysis_target" },
+        "sentence": { "$ref": "#/$defs/non_empty_string" },
+        "analysis": { "$ref": "#/$defs/non_empty_string" },
+        "translation": { "$ref": "#/$defs/non_empty_string" }
+      }
+    }
+  }
+}

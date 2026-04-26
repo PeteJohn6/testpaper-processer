@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Answer Explanation IR",
+  "description": "Companion structure for answers, explanations, distractor analysis, reference answers, and scoring rubrics. It references question_instance.question_id and optional content.items[].id without embedding question content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answer_explanation"],
+  "properties": {
+    "answer_explanation": { "$ref": "#/$defs/answer_explanation" }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "answer_explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/explanation_item" }
+        }
+      }
+    },
+    "explanation_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target"],
+      "properties": {
+        "target": { "$ref": "#/$defs/answer_target" },
+        "standard_answers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/answer_value" }
+        },
+        "solution_explanation": { "$ref": "#/$defs/non_empty_string" },
+        "distractor_analysis": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/distractor_analysis_item" }
+        },
+        "scoring_rubric": { "$ref": "#/$defs/scoring_rubric" },
+        "reference_answers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/non_empty_string" }
+        }
+      },
+      "minProperties": 2
+    },
+    "answer_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question_id"],
+      "properties": {
+        "question_id": { "$ref": "#/$defs/non_empty_string" },
+        "item_id": { "$ref": "#/$defs/non_empty_string" }
+      }
+    },
+    "answer_value": {
+      "oneOf": [
+        { "$ref": "#/$defs/non_empty_string" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value"],
+          "properties": {
+            "value": { "$ref": "#/$defs/non_empty_string" },
+            "normalized_value": { "$ref": "#/$defs/non_empty_string" },
+            "acceptable_variants": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/non_empty_string" }
+            }
+          }
+        }
+      ]
+    },
+    "distractor_analysis_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "analysis"],
+      "properties": {
+        "label": { "$ref": "#/$defs/non_empty_string" },
+        "analysis": { "$ref": "#/$defs/non_empty_string" }
+      }
+    },
+    "scoring_rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total_score": { "type": "number", "exclusiveMinimum": 0 },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/rubric_criterion" }
+        },
+        "notes": { "$ref": "#/$defs/non_empty_string" }
+      },
+      "minProperties": 1
+    },
+    "rubric_criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "$ref": "#/$defs/non_empty_string" },
+        "score": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

@@ -56,27 +56,16 @@
     "question_instance": {
       "type": "object",
       "additionalProperties": false,
+      "required": ["question_id"],
       "properties": {
-        "question_ref": { "$ref": "common.schema.json#/$defs/non_empty_string" },
-        "question_item": { "$ref": "../question.schema.json#/$defs/question_item" },
+        "question_id": { "$ref": "common.schema.json#/$defs/non_empty_string" },
+        "question_item": { "$ref": "../question/question.schema.json#/$defs/question_item" },
         "number": { "$ref": "common.schema.json#/$defs/question_number" },
         "numbers": { "$ref": "common.schema.json#/$defs/question_numbers" },
         "label": { "$ref": "common.schema.json#/$defs/non_empty_string" },
         "score": { "$ref": "common.schema.json#/$defs/score" }
       },
       "allOf": [
-        {
-          "oneOf": [
-            {
-              "required": ["question_ref"],
-              "not": { "required": ["question_item"] }
-            },
-            {
-              "required": ["question_item"],
-              "not": { "required": ["question_ref"] }
-            }
-          ]
-        },
         {
           "oneOf": [
             {

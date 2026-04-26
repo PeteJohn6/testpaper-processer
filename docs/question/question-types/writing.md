@@ -54,7 +54,17 @@
   "content": {
     "instruction": "阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。",
     "writing_task_type": "continuation_writing",
-    "source_material": "It was a rainy afternoon when Tom found a small dog under the bridge...",
+    "source_material": {
+      "id": "src-rainy-afternoon",
+      "text": "It was a rainy afternoon when Tom found a small dog under the bridge...",
+      "fragments": [
+        {
+          "id": "s1",
+          "kind": "sentence",
+          "text": "It was a rainy afternoon when Tom found a small dog under the bridge..."
+        }
+      ]
+    },
     "continuation_prompts": [
       {
         "paragraph_no": 1,
@@ -94,8 +104,7 @@
 | `instruction` | string | 是 | 当前写作题的作答说明 |
 | `writing_task_type` | string | 是 | 写作任务类型，如 `practical_writing`、`continuation_writing` |
 | `prompt` | object | 否 | 应用文、开放作文等任务提示 |
-| `source_title` | string | 否 | 材料标题；无标题时省略 |
-| `source_material` | string | 否 | 读后续写、概要写作等前置材料；多段材料用空行 `\n\n` 分隔 |
+| `source_material` | object | 否 | 读后续写、概要写作等前置材料来源对象；标题写入 `source_material.title`，正文写入 `source_material.text` |
 | `continuation_prompts` | array | 否 | 读后续写的段落开头语 |
 | `answer_constraints` | object | 否 | 字数、语言、格式、段落数量等限制 |
 

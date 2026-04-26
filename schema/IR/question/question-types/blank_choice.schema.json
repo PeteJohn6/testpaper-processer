@@ -9,7 +9,6 @@
       "required": ["source_material", "items"],
       "properties": {
         "instruction": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
-        "source_title": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
         "source_material": { "$ref": "../common.schema.json#/$defs/blank_source_material" },
         "items": {
           "type": "array",
@@ -21,9 +20,9 @@
     "blank_choice_item": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["blank_ref", "options"],
+      "required": ["id", "options"],
       "properties": {
-        "blank_ref": { "$ref": "../common.schema.json#/$defs/blank_ref" },
+        "id": { "$ref": "../common.schema.json#/$defs/item_id" },
         "options": { "$ref": "../components.schema.json#/$defs/single_select_options" }
       }
     }

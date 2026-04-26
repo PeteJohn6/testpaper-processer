@@ -1,0 +1,37 @@
+{
+  "language_analysis": {
+    "entries": [
+      {
+        "type": "key_vocabulary",
+        "target": {
+          "source_id": "src-expedition-entomology",
+          "fragment_id": "s1"
+        },
+        "term": "expedition",
+        "part_of_speech": "noun",
+        "explanation": "A journey made for a particular purpose, often involving research or exploration.",
+        "example": "The students joined a field expedition in summer."
+      },
+      {
+        "type": "key_phrase",
+        "target": {
+          "source_id": "src-expedition-entomology",
+          "fragment_id": "s1"
+        },
+        "phrase": "be designed for",
+        "explanation": "To be made or planned for a particular person, group, or purpose.",
+        "usage_note": "It is often followed by a noun or a clause describing the target users."
+      },
+      {
+        "type": "complex_sentence",
+        "target": {
+          "source_id": "src-expedition-entomology",
+          "fragment_id": "s1"
+        },
+        "sentence": "Expedition Entomology is a programme designed for students who want to explore insects in the field.",
+        "analysis": "Designed for students is a past-participle phrase modifying programme, and who introduces a relative clause modifying students.",
+        "translation": "“Expedition Entomology” 是一个为想在野外探索昆虫的学生设计的项目。"
+      }
+    ]
+  }
+}

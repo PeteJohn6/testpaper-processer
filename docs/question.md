@@ -13,7 +13,8 @@ question_item
 
 container
 └── question_instance
-    ├── question_ref 或 question_item
+    ├── question_id
+    ├── question_item
     ├── number / numbers
     ├── label
     └── score
@@ -55,9 +56,21 @@ container
   },
   "content": {
     "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出最佳选项。",
-    "source_material": "Expedition Entomology is a programme designed for students...",
+    "source_material": {
+      "id": "src-expedition-entomology",
+      "title": "Expedition Entomology",
+      "text": "Expedition Entomology is a programme designed for students...",
+      "fragments": [
+        {
+          "id": "s1",
+          "kind": "sentence",
+          "text": "Expedition Entomology is a programme designed for students..."
+        }
+      ]
+    },
     "items": [
       {
+        "id": "q1",
         "stem": "Who is Expedition Entomology most suitable for?",
         "options": [
           {
@@ -71,6 +84,7 @@ container
         ]
       },
       {
+        "id": "q2",
         "stem": "What will participants probably do?",
         "options": [
           {
@@ -99,7 +113,9 @@ container
 - `section` / `subsection` / `question_instance` 等容器层级。
 - 数据库表名、权限、索引、导入状态等实现细节。
 
-题型文档只定义 `content` 内部字段。空格类题型可以使用 `blank_ref` 这类内容内部引用连接材料占位符和作答点；这些引用只在当前 `question_content` 内有效，不是题目 ID，也不是卷面题号。
+题型文档只定义 `content` 内部字段。带多个作答点的题型必须为 `content.items[].id` 提供稳定标识；空格类题型用同一个 `id` 连接材料中的 `{{blank:<item_id>}}` 占位符和作答点。该 `id` 只在当前 `question_content` 内有效，不是题目 ID，也不是卷面题号。
+
+带材料题型的 `source_material` 使用对象表达文本来源。标题写入 `source_material.title`；可被语言解析引用的文本片段写入 `source_material.fragments[]`。
 
 ## 4. `question_instance`
 
@@ -107,20 +123,20 @@ container
 
 | 字段 | 类型 | 必需 | 说明 |
 | --- | --- | --- | --- |
-| `question_ref` | string | 条件必需 | 引用外部 `question_item.id` |
-| `question_item` | object | 条件必需 | 内嵌题目实体 |
+| `question_id` | string | 是 | 当前挂载引用的题目 ID，语义上等于 `question_item.id` |
+| `question_item` | object | 否 | 内嵌题目实体；存在时 `question_item.id` 应等于 `question_id` |
 | `number` | number | 条件必需 | 单个卷面题号 |
 | `numbers` | array | 条件必需 | 多个卷面题号 |
 | `label` | string | 否 | 卷面标签，如 `A`、`应用文写作` |
 | `score` | object | 否 | 本次挂载的计分规则或分值覆盖 |
 
-`question_ref` 与 `question_item` 应二选一。`number` 与 `numbers` 的具体要求由容器决定；在 `exam_paper` 中，每个 `question_instance` 应使用其中之一表达卷面题号。
+`question_id` 是题库级 `question_item.id` 在容器中的显式引用，不是卷面题号，也不是一次挂载 ID。外部题库题目只保留 `question_id`；内嵌题目时同时提供 `question_id` 和 `question_item`。`number` 与 `numbers` 的具体要求由容器决定；在 `exam_paper` 中，每个 `question_instance` 应使用其中之一表达卷面题号。
 
 引用题目示例：
 
 ```json
 {
-  "question_ref": "q-reading-expedition-entomology",
+  "question_id": "q-reading-expedition-entomology",
   "label": "A",
   "numbers": [21, 22],
   "score": {
@@ -134,6 +150,7 @@ container
 
 ```json
 {
+  "question_id": "q-writing-email-invitation",
   "question_item": {
     "id": "q-writing-email-invitation",
     "type": "writing",
@@ -185,4 +202,6 @@ container
 
 ## 6. 答案与解析
 
-`question_item` 不保存正确答案。答案、解析、评分细则应进入独立的 `answer_key`、`answer_analysis` 或 rubric 文件，并通过 `question_item.id` 或容器中的 `question_instance` 定位。
+`question_item` 不保存正确答案。答案、解析、评分细则进入独立的 `answer_explanation` companion 文件，并通过 `target.question_id` 与可选 `target.item_id` 定位。多作答点题目的单题答案应使用 `question_id + item_id` 定位。
+
+语言材料解析进入独立的 `language_analysis` companion 文件，并通过 `target.source_id + target.fragment_id` 绑定 `source_material` 中的文本来源与片段；它不绑定 `question_id`、`question_type` 或 `item_id`。

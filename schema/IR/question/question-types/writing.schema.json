@@ -15,8 +15,7 @@
           "minProperties": 1,
           "additionalProperties": true
         },
-        "source_title": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
-        "source_material": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
+        "source_material": { "$ref": "../common.schema.json#/$defs/source_material" },
         "continuation_prompts": {
           "$comment": "paragraph_no values should not repeat; enforce this with semantic validators if needed.",
           "type": "array",
