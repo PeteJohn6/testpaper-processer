@@ -1,0 +1,38 @@
+<!-- Generated from JSON Schema. Do not edit directly. -->
+<!-- Source: schema/ir/question/question-types/blank_choice.schema.json -->
+<!-- Regenerate: uv run python tools/generate_schema_docs.py -->
+
+# Question IR Blank Choice Content
+
+- Source: `schema/ir/question/question-types/blank_choice.schema.json`
+- Root type: `$ref` #/$defs/blank_choice_content
+- Required: _None._
+
+## Properties
+
+_No direct properties._
+
+## Definitions
+
+### `blank_choice_content`
+
+- Type: object
+- Required: `source_material`, `items`
+- Additional properties: `false`
+
+| Field | Required | Type / Constraint |
+| --- | --- | --- |
+| `instruction` | no | `$ref` ../common.schema.json#/$defs/non_empty_string |
+| `items` | yes | array |
+| `source_material` | yes | `$ref` ../common.schema.json#/$defs/blank_source_material |
+
+### `blank_choice_item`
+
+- Type: object
+- Required: `id`, `options`
+- Additional properties: `false`
+
+| Field | Required | Type / Constraint |
+| --- | --- | --- |
+| `id` | yes | `$ref` ../common.schema.json#/$defs/item_id |
+| `options` | yes | `$ref` ../components.schema.json#/$defs/single_select_options |

@@ -2,7 +2,7 @@
 
 本文档描述 `exam_paper` 这一试卷容器的推荐结构。独立题目模型见 [question.md](../question.md)；`exam_paper` 只负责把题目组织成试卷层级，并赋予本次试卷中的题号、标签和计分规则。
 
-当前阶段以本文档、[question.md](../question.md) 以及题型文档为准；已有 schema 只作为历史实现参考，不覆盖当前文档中的设计约束。
+JSON Schema 是字段级结构的权威来源；本文档、[question.md](../question.md) 以及题型文档只说明建模意图、命名边界和设计取舍。字段、必填性、枚举、`$ref` 与校验约束以 `schema/ir/` 和 `docs/generated/` 为准。
 
 ## 1. 核心原则
 
@@ -245,18 +245,18 @@ exam_paper
 
 ## 7. JSON Schema 实现说明
 
-`schema/IR/containers/exam_paper.schema.json` 是当前 `exam_paper` 容器 schema 入口实现；`schema/IR/question/question.schema.json` 是当前 `question_item` schema 入口实现。
+`schema/ir/containers/exam_paper.schema.json` 是当前 `exam_paper` 容器 schema 入口实现；`schema/ir/question/question.schema.json` 是当前 `question_item` schema 入口实现。
 
-当前文档已经把 `question_item` 与容器中的 `question_instance` 分离；现有 schema 可能仍保留旧的试卷内嵌题型和内容外壳。后续如需实现 JSON Schema，应从 [question.md](../question.md) 和本文档反向落地，而不是让旧 schema 覆盖当前设计。
+当前 schema 已经把 `question_item` 与容器中的 `question_instance` 分离。设计文档若与 schema 发生字段级冲突，应先以 schema 为准；如果确认 schema 需要调整，再同步更新 fixtures、examples、generated docs 和测试。
 
 Schema 当前按以下边界组织：
 
-- `schema/IR/question/question.schema.json`：`question_item`、`question_content` 分发和题型索引。
-- `schema/IR/containers/exam_paper.schema.json`：根对象、`exam_paper` / `section` / `subsection` / `question_instance` 结构。
-- `schema/IR/question/common.schema.json`：题目内容使用的基础类型和作答限制。
-- `schema/IR/containers/common.schema.json`：容器使用的基础类型、计分规则和卷面编号。
-- `schema/IR/question/components.schema.json`：跨题型复用组件。
-- `schema/IR/question/question-types/*.schema.json`：每个支持的 `question_item.type` 对应一个 schema 文件。
+- `schema/ir/question/question.schema.json`：`question_item`、`question_content` 分发和题型索引。
+- `schema/ir/containers/exam_paper.schema.json`：根对象、`exam_paper` / `section` / `subsection` / `question_instance` 结构。
+- `schema/ir/question/common.schema.json`：题目内容使用的基础类型和作答限制。
+- `schema/ir/containers/common.schema.json`：容器使用的基础类型、计分规则和卷面编号。
+- `schema/ir/question/components.schema.json`：跨题型复用组件。
+- `schema/ir/question/question-types/*.schema.json`：每个支持的 `question_item.type` 对应一个 schema 文件。
 
 以下规则适合保留给语义校验器处理：
 

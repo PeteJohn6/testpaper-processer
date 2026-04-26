@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Exam Paper IR",
-  "description": "JSON Schema entry point and container structure definitions for the Exam Paper IR described by docs/containers/exam_paper.md and linked question documents.",
+  "description": "JSON Schema entry point and container structure definitions for the Exam Paper IR described by docs/design/containers/exam_paper.md and linked question documents.",
   "type": "object",
   "additionalProperties": false,
   "required": ["exam_paper"],

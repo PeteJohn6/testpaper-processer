@@ -5,15 +5,15 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_DIR = ROOT / "schema" / "IR"
+SCHEMA_DIR = ROOT / "schema" / "ir"
 EXAM_PAPER_SCHEMA = SCHEMA_DIR / "containers" / "exam_paper.schema.json"
 QUESTION_SCHEMA = SCHEMA_DIR / "question" / "question.schema.json"
 ANSWER_EXPLANATION_SCHEMA = SCHEMA_DIR / "question" / "question_answer_explanation.schema.json"
 LANGUAGE_ANALYSIS_SCHEMA = SCHEMA_DIR / "question" / "question_language_analysis.schema.json"
 SCHEMAS = sorted(SCHEMA_DIR.rglob("*.schema.json"))
-EXAM_PAPER_EXAMPLES = sorted((ROOT / "exmaple").glob("exampaper*.json"))
-ANSWER_EXPLANATION_EXAMPLES = sorted((ROOT / "exmaple").glob("answer_explanation*.json"))
-LANGUAGE_ANALYSIS_EXAMPLES = sorted((ROOT / "exmaple").glob("language_analysis*.json"))
+EXAM_PAPER_EXAMPLES = sorted((ROOT / "examples").glob("exampaper*.json"))
+ANSWER_EXPLANATION_EXAMPLES = sorted((ROOT / "examples").glob("answer_explanation*.json"))
+LANGUAGE_ANALYSIS_EXAMPLES = sorted((ROOT / "examples").glob("language_analysis*.json"))
 
 
 def run_check_jsonschema(*args: str) -> None:
@@ -39,6 +39,18 @@ def run_check_jsonschema_result(*args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+def run_project_command(*args: str) -> None:
+    result = subprocess.run(
+        [sys.executable, *args],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout
+
+
 def write_temp_json(tmp_path: Path, name: str, data: object) -> str:
     path = tmp_path / name
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -48,6 +60,14 @@ def write_temp_json(tmp_path: Path, name: str, data: object) -> str:
 def test_ir_schemas_are_valid_json_schema() -> None:
     assert SCHEMAS, "expected IR schema files"
     run_check_jsonschema("--check-metaschema", *(str(path) for path in SCHEMAS))
+
+
+def test_fixture_validation_tool() -> None:
+    run_project_command("tools/validate_fixtures.py")
+
+
+def test_generated_schema_docs_are_current() -> None:
+    run_project_command("tools/generate_schema_docs.py", "--check")
 
 
 def test_exampaper_examples_match_schema() -> None:
