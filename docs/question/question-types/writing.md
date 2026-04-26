@@ -17,9 +17,8 @@
 
 ```json
 {
+  "id": "q-writing-email-invitation",
   "type": "writing",
-  "number": 66,
-  "label": "应用文写作",
   "content": {
     "instruction": "假定你是李华，请给外教 Chris 写一封邮件。",
     "writing_task_type": "practical_writing",
@@ -50,9 +49,8 @@
 
 ```json
 {
+  "id": "q-writing-continuation-rainy-afternoon",
   "type": "writing",
-  "number": 67,
-  "label": "读后续写",
   "content": {
     "instruction": "阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。",
     "writing_task_type": "continuation_writing",
@@ -81,14 +79,13 @@
 
 ## 字段说明
 
-### 公共外壳
+### `question_item`
 
 | 字段 | 类型 | 必需 | 说明 |
 | --- | --- | --- | --- |
+| `id` | string | 是 | 独立题目 ID |
 | `type` | string | 是 | 固定为 `writing` |
-| `number` | number | 是 | 当前写作题卷面题号 |
-| `label` | string | 否 | 卷面标签，如 `应用文写作`、`读后续写` |
-| `content` | object | 是 | 当前题目自包含内容 |
+| `content` | object | 是 | 当前题目纯内容 |
 
 ### `content`
 
@@ -102,10 +99,13 @@
 | `continuation_prompts` | array | 否 | 读后续写的段落开头语 |
 | `answer_constraints` | object | 否 | 字数、语言、格式、段落数量等限制 |
 
+## 容器挂载提示
+
+本题型通常对应一个卷面写作任务。挂载到 `exam_paper` 时，`question_instance` 通常使用 `number` 表示卷面题号，并可使用 `label` 表示“应用文写作”“读后续写”等卷面标签。
+
 ## 题型内校验规则
 
 - `type` 必须是 `writing`。
-- 必须使用 `number`，不使用 `numbers`。
 - `content.instruction` 必须是非空文本。
 - `content.writing_task_type` 应是非空文本。
 - `content.writing_task_type = practical_writing` 时，通常应提供 `content.prompt` 或足够完整的 `content.instruction`。
@@ -113,4 +113,4 @@
 - `content.continuation_prompts[].paragraph_no` 不应重复。
 - `content.answer_constraints.word_count.min` 和 `content.answer_constraints.word_count.max` 如同时存在，`min` 不应大于 `max`。
 - `content` 不应包含 `options`、`option_bank` 或 `items`。
-- 正确答案不写入试卷 IR；评分量表应放在独立 rubric 文件或答案结构中。
+- 正确答案不写入 `question_item`；评分量表应放在独立 rubric 文件或答案结构中。

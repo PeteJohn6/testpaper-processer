@@ -22,26 +22,29 @@
             },
             "questions": [
               {
-                "type": "single_choice",
-                "number": 1,
-                "content": {
-                  "instruction": "听下面一段对话，选择最佳答案。",
-                  "stem": "What will the woman probably do this afternoon?",
-                  "options": [
-                    {
-                      "label": "A",
-                      "content": "Visit a museum."
-                    },
-                    {
-                      "label": "B",
-                      "content": "Finish her homework."
-                    },
-                    {
-                      "label": "C",
-                      "content": "Play tennis."
-                    }
-                  ]
-                }
+                "question_item": {
+                  "id": "q-single-choice-1",
+                  "type": "single_choice",
+                  "content": {
+                    "instruction": "听下面一段对话，选择最佳答案。",
+                    "stem": "What will the woman probably do this afternoon?",
+                    "options": [
+                      {
+                        "label": "A",
+                        "content": "Visit a museum."
+                      },
+                      {
+                        "label": "B",
+                        "content": "Finish her homework."
+                      },
+                      {
+                        "label": "C",
+                        "content": "Play tennis."
+                      }
+                    ]
+                  }
+                },
+                "number": 1
               }
             ]
           }
@@ -58,82 +61,86 @@
             },
             "questions": [
               {
-                "type": "reading_single_choice",
-                "label": "A",
-                "numbers": [21, 22, 23],
-                "content": {
-                  "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出最佳选项。",
-                  "source_title": "Expedition Entomology",
-                  "source_material": "Expedition Entomology is a programme designed for students who want to explore insects in the field.",
-                  "items": [
-                    {
-                      "number": 21,
-                      "stem": "Who is Expedition Entomology most suitable for?",
-                      "options": [
-                        {
-                          "label": "A",
-                          "content": "Students interested in insects."
-                        },
-                        {
-                          "label": "B",
-                          "content": "People looking for a quiet holiday."
-                        },
-                        {
-                          "label": "C",
-                          "content": "Teachers planning a lecture."
-                        },
-                        {
-                          "label": "D",
-                          "content": "Families with young children."
-                        }
-                      ]
-                    },
-                    {
-                      "number": 22,
-                      "stem": "What will participants probably do?",
-                      "options": [
-                        {
-                          "label": "A",
-                          "content": "Observe insects outdoors."
-                        },
-                        {
-                          "label": "B",
-                          "content": "Write a travel guide."
-                        },
-                        {
-                          "label": "C",
-                          "content": "Organize a concert."
-                        },
-                        {
-                          "label": "D",
-                          "content": "Design a classroom."
-                        }
-                      ]
-                    },
-                    {
-                      "number": 23,
-                      "stem": "What is the text mainly about?",
-                      "options": [
-                        {
-                          "label": "A",
-                          "content": "A field learning programme."
-                        },
-                        {
-                          "label": "B",
-                          "content": "A school sports meeting."
-                        },
-                        {
-                          "label": "C",
-                          "content": "A city transport plan."
-                        },
-                        {
-                          "label": "D",
-                          "content": "A public library rule."
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "question_item": {
+                  "id": "q-reading-single-choice-21-23",
+                  "type": "reading_single_choice",
+                  "content": {
+                    "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出最佳选项。",
+                    "source_title": "Expedition Entomology",
+                    "source_material": "Expedition Entomology is a programme designed for students who want to explore insects in the field.",
+                    "items": [
+                      {
+                        "stem": "Who is Expedition Entomology most suitable for?",
+                        "options": [
+                          {
+                            "label": "A",
+                            "content": "Students interested in insects."
+                          },
+                          {
+                            "label": "B",
+                            "content": "People looking for a quiet holiday."
+                          },
+                          {
+                            "label": "C",
+                            "content": "Teachers planning a lecture."
+                          },
+                          {
+                            "label": "D",
+                            "content": "Families with young children."
+                          }
+                        ]
+                      },
+                      {
+                        "stem": "What will participants probably do?",
+                        "options": [
+                          {
+                            "label": "A",
+                            "content": "Observe insects outdoors."
+                          },
+                          {
+                            "label": "B",
+                            "content": "Write a travel guide."
+                          },
+                          {
+                            "label": "C",
+                            "content": "Organize a concert."
+                          },
+                          {
+                            "label": "D",
+                            "content": "Design a classroom."
+                          }
+                        ]
+                      },
+                      {
+                        "stem": "What is the text mainly about?",
+                        "options": [
+                          {
+                            "label": "A",
+                            "content": "A field learning programme."
+                          },
+                          {
+                            "label": "B",
+                            "content": "A school sports meeting."
+                          },
+                          {
+                            "label": "C",
+                            "content": "A city transport plan."
+                          },
+                          {
+                            "label": "D",
+                            "content": "A public library rule."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "numbers": [
+                  21,
+                  22,
+                  23
+                ],
+                "label": "A"
               }
             ]
           },
@@ -145,65 +152,114 @@
             },
             "questions": [
               {
-                "type": "shared_option_gap_filling",
-                "numbers": [36, 37, 38, 39, 40],
-                "content": {
-                  "instruction": "根据短文内容，从短文后的选项中选出能填入空白处的最佳选项。选项中有两项为多余选项。",
-                  "source_title": "How to Build Better Habits",
-                  "source_material": "Building better habits is not only about willpower. {{blank:36}}\n\nA clear plan can make the process easier. {{blank:37}}\n\nYour surroundings also shape your choices. {{blank:38}}\n\nProgress is easier to see when you record it. {{blank:39}}\n\nFinally, review your habit every week. {{blank:40}}",
-                  "option_bank": [
-                    {
-                      "label": "A",
-                      "content": "Start with a small and specific action."
-                    },
-                    {
-                      "label": "B",
-                      "content": "However, not every habit is worth keeping."
-                    },
-                    {
-                      "label": "C",
-                      "content": "This is why environment matters."
-                    },
-                    {
-                      "label": "D",
-                      "content": "Track your progress in a visible way."
-                    },
-                    {
-                      "label": "E",
-                      "content": "The same idea applies to study habits."
-                    },
-                    {
-                      "label": "F",
-                      "content": "People often ignore this simple step."
-                    },
-                    {
-                      "label": "G",
-                      "content": "A habit becomes easier when it has a clear cue."
-                    }
-                  ],
-                  "items": [
-                    {
-                      "number": 36,
-                      "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
-                    },
-                    {
-                      "number": 37,
-                      "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
-                    },
-                    {
-                      "number": 38,
-                      "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
-                    },
-                    {
-                      "number": 39,
-                      "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
-                    },
-                    {
-                      "number": 40,
-                      "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
-                    }
-                  ]
-                }
+                "question_item": {
+                  "id": "q-shared-option-gap-filling-36-40",
+                  "type": "shared_option_gap_filling",
+                  "content": {
+                    "instruction": "根据短文内容，从短文后的选项中选出能填入空白处的最佳选项。选项中有两项为多余选项。",
+                    "source_title": "How to Build Better Habits",
+                    "source_material": "Building better habits is not only about willpower. {{blank:gap36}}\n\nA clear plan can make the process easier. {{blank:gap37}}\n\nYour surroundings also shape your choices. {{blank:gap38}}\n\nProgress is easier to see when you record it. {{blank:gap39}}\n\nFinally, review your habit every week. {{blank:gap40}}",
+                    "option_bank": [
+                      {
+                        "label": "A",
+                        "content": "Start with a small and specific action."
+                      },
+                      {
+                        "label": "B",
+                        "content": "However, not every habit is worth keeping."
+                      },
+                      {
+                        "label": "C",
+                        "content": "This is why environment matters."
+                      },
+                      {
+                        "label": "D",
+                        "content": "Track your progress in a visible way."
+                      },
+                      {
+                        "label": "E",
+                        "content": "The same idea applies to study habits."
+                      },
+                      {
+                        "label": "F",
+                        "content": "People often ignore this simple step."
+                      },
+                      {
+                        "label": "G",
+                        "content": "A habit becomes easier when it has a clear cue."
+                      }
+                    ],
+                    "items": [
+                      {
+                        "blank_ref": "gap36",
+                        "allowed_option_labels": [
+                          "A",
+                          "B",
+                          "C",
+                          "D",
+                          "E",
+                          "F",
+                          "G"
+                        ]
+                      },
+                      {
+                        "blank_ref": "gap37",
+                        "allowed_option_labels": [
+                          "A",
+                          "B",
+                          "C",
+                          "D",
+                          "E",
+                          "F",
+                          "G"
+                        ]
+                      },
+                      {
+                        "blank_ref": "gap38",
+                        "allowed_option_labels": [
+                          "A",
+                          "B",
+                          "C",
+                          "D",
+                          "E",
+                          "F",
+                          "G"
+                        ]
+                      },
+                      {
+                        "blank_ref": "gap39",
+                        "allowed_option_labels": [
+                          "A",
+                          "B",
+                          "C",
+                          "D",
+                          "E",
+                          "F",
+                          "G"
+                        ]
+                      },
+                      {
+                        "blank_ref": "gap40",
+                        "allowed_option_labels": [
+                          "A",
+                          "B",
+                          "C",
+                          "D",
+                          "E",
+                          "F",
+                          "G"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "numbers": [
+                  36,
+                  37,
+                  38,
+                  39,
+                  40
+                ]
               }
             ]
           }
@@ -220,119 +276,128 @@
             },
             "questions": [
               {
-                "type": "blank_choice",
-                "numbers": [41, 42, 43, 44, 45],
-                "content": {
-                  "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出可以填入空白处的最佳选项。",
-                  "source_material": "I still remember the day when I first met Mr. Smith. He looked at me with a warm {{blank:41}}. His words gave me {{blank:42}}. Later, I learned to face each {{blank:43}} with patience, to ask for {{blank:44}} when needed, and to keep moving {{blank:45}}.",
-                  "items": [
-                    {
-                      "number": 41,
-                      "options": [
-                        {
-                          "label": "A",
-                          "content": "smile"
-                        },
-                        {
-                          "label": "B",
-                          "content": "voice"
-                        },
-                        {
-                          "label": "C",
-                          "content": "step"
-                        },
-                        {
-                          "label": "D",
-                          "content": "idea"
-                        }
-                      ]
-                    },
-                    {
-                      "number": 42,
-                      "options": [
-                        {
-                          "label": "A",
-                          "content": "courage"
-                        },
-                        {
-                          "label": "B",
-                          "content": "noise"
-                        },
-                        {
-                          "label": "C",
-                          "content": "weather"
-                        },
-                        {
-                          "label": "D",
-                          "content": "paper"
-                        }
-                      ]
-                    },
-                    {
-                      "number": 43,
-                      "options": [
-                        {
-                          "label": "A",
-                          "content": "challenge"
-                        },
-                        {
-                          "label": "B",
-                          "content": "ticket"
-                        },
-                        {
-                          "label": "C",
-                          "content": "window"
-                        },
-                        {
-                          "label": "D",
-                          "content": "camera"
-                        }
-                      ]
-                    },
-                    {
-                      "number": 44,
-                      "options": [
-                        {
-                          "label": "A",
-                          "content": "help"
-                        },
-                        {
-                          "label": "B",
-                          "content": "salt"
-                        },
-                        {
-                          "label": "C",
-                          "content": "music"
-                        },
-                        {
-                          "label": "D",
-                          "content": "light"
-                        }
-                      ]
-                    },
-                    {
-                      "number": 45,
-                      "options": [
-                        {
-                          "label": "A",
-                          "content": "forward"
-                        },
-                        {
-                          "label": "B",
-                          "content": "outside"
-                        },
-                        {
-                          "label": "C",
-                          "content": "nearby"
-                        },
-                        {
-                          "label": "D",
-                          "content": "early"
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "question_item": {
+                  "id": "q-blank-choice-41-45",
+                  "type": "blank_choice",
+                  "content": {
+                    "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出可以填入空白处的最佳选项。",
+                    "source_material": "I still remember the day when I first met Mr. Smith. He looked at me with a warm {{blank:b41}}. His words gave me {{blank:b42}}. Later, I learned to face each {{blank:b43}} with patience, to ask for {{blank:b44}} when needed, and to keep moving {{blank:b45}}.",
+                    "items": [
+                      {
+                        "blank_ref": "b41",
+                        "options": [
+                          {
+                            "label": "A",
+                            "content": "smile"
+                          },
+                          {
+                            "label": "B",
+                            "content": "voice"
+                          },
+                          {
+                            "label": "C",
+                            "content": "step"
+                          },
+                          {
+                            "label": "D",
+                            "content": "idea"
+                          }
+                        ]
+                      },
+                      {
+                        "blank_ref": "b42",
+                        "options": [
+                          {
+                            "label": "A",
+                            "content": "courage"
+                          },
+                          {
+                            "label": "B",
+                            "content": "noise"
+                          },
+                          {
+                            "label": "C",
+                            "content": "weather"
+                          },
+                          {
+                            "label": "D",
+                            "content": "paper"
+                          }
+                        ]
+                      },
+                      {
+                        "blank_ref": "b43",
+                        "options": [
+                          {
+                            "label": "A",
+                            "content": "challenge"
+                          },
+                          {
+                            "label": "B",
+                            "content": "ticket"
+                          },
+                          {
+                            "label": "C",
+                            "content": "window"
+                          },
+                          {
+                            "label": "D",
+                            "content": "camera"
+                          }
+                        ]
+                      },
+                      {
+                        "blank_ref": "b44",
+                        "options": [
+                          {
+                            "label": "A",
+                            "content": "help"
+                          },
+                          {
+                            "label": "B",
+                            "content": "salt"
+                          },
+                          {
+                            "label": "C",
+                            "content": "music"
+                          },
+                          {
+                            "label": "D",
+                            "content": "light"
+                          }
+                        ]
+                      },
+                      {
+                        "blank_ref": "b45",
+                        "options": [
+                          {
+                            "label": "A",
+                            "content": "forward"
+                          },
+                          {
+                            "label": "B",
+                            "content": "outside"
+                          },
+                          {
+                            "label": "C",
+                            "content": "nearby"
+                          },
+                          {
+                            "label": "D",
+                            "content": "early"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "numbers": [
+                  41,
+                  42,
+                  43,
+                  44,
+                  45
+                ]
               }
             ]
           },
@@ -344,51 +409,60 @@
             },
             "questions": [
               {
-                "type": "grammar_gap",
-                "numbers": [56, 57, 58, 59, 60],
-                "content": {
-                  "instruction": "阅读下面短文，在空白处填入1个适当的单词或括号内单词的正确形式。",
-                  "source_material": "The city has become one of the most popular places {{blank:56}} tourists.\n\nMany visitors are deeply {{blank:57}} (impress) by its history. Local guides {{blank:58}} (offer) walks every weekend. The old market is {{blank:59}} busy that people arrive early. A new museum opened {{blank:60}} May.",
-                  "items": [
-                    {
-                      "number": 56,
-                      "prompt_word": null,
-                      "answer_constraints": {
-                        "max_words": 1
+                "question_item": {
+                  "id": "q-grammar-gap-56-60",
+                  "type": "grammar_gap",
+                  "content": {
+                    "instruction": "阅读下面短文，在空白处填入1个适当的单词或括号内单词的正确形式。",
+                    "source_material": "The city has become one of the most popular places {{blank:gram56}} tourists.\n\nMany visitors are deeply {{blank:gram57}} (impress) by its history. Local guides {{blank:gram58}} (offer) walks every weekend. The old market is {{blank:gram59}} busy that people arrive early. A new museum opened {{blank:gram60}} May.",
+                    "items": [
+                      {
+                        "blank_ref": "gram56",
+                        "prompt_word": null,
+                        "answer_constraints": {
+                          "max_words": 1
+                        }
+                      },
+                      {
+                        "blank_ref": "gram57",
+                        "prompt_word": "impress",
+                        "answer_constraints": {
+                          "max_words": 1,
+                          "requires_word_transformation": true
+                        }
+                      },
+                      {
+                        "blank_ref": "gram58",
+                        "prompt_word": "offer",
+                        "answer_constraints": {
+                          "max_words": 1,
+                          "requires_word_transformation": true
+                        }
+                      },
+                      {
+                        "blank_ref": "gram59",
+                        "prompt_word": null,
+                        "answer_constraints": {
+                          "max_words": 1
+                        }
+                      },
+                      {
+                        "blank_ref": "gram60",
+                        "prompt_word": null,
+                        "answer_constraints": {
+                          "max_words": 1
+                        }
                       }
-                    },
-                    {
-                      "number": 57,
-                      "prompt_word": "impress",
-                      "answer_constraints": {
-                        "max_words": 1,
-                        "requires_word_transformation": true
-                      }
-                    },
-                    {
-                      "number": 58,
-                      "prompt_word": "offer",
-                      "answer_constraints": {
-                        "max_words": 1,
-                        "requires_word_transformation": true
-                      }
-                    },
-                    {
-                      "number": 59,
-                      "prompt_word": null,
-                      "answer_constraints": {
-                        "max_words": 1
-                      }
-                    },
-                    {
-                      "number": 60,
-                      "prompt_word": null,
-                      "answer_constraints": {
-                        "max_words": 1
-                      }
-                    }
-                  ]
-                }
+                    ]
+                  }
+                },
+                "numbers": [
+                  56,
+                  57,
+                  58,
+                  59,
+                  60
+                ]
               }
             ]
           }
@@ -418,40 +492,44 @@
             },
             "questions": [
               {
-                "type": "short_answer",
-                "label": "阅读表达",
-                "numbers": [61, 62, 63],
-                "content": {
-                  "instruction": "阅读下面短文，并根据短文内容回答问题。",
-                  "source_title": "A Meaningful Volunteer Experience",
-                  "source_material": "Last summer, I worked as a volunteer in a small village school. The students were curious and energetic.",
-                  "items": [
-                    {
-                      "number": 61,
-                      "stem": "Why did the writer decide to volunteer in the village school?",
-                      "answer_constraints": {
-                        "max_words": 15,
-                        "answer_language": "english"
+                "question_item": {
+                  "id": "q-short-answer-61-63",
+                  "type": "short_answer",
+                  "content": {
+                    "instruction": "阅读下面短文，并根据短文内容回答问题。",
+                    "source_title": "A Meaningful Volunteer Experience",
+                    "source_material": "Last summer, I worked as a volunteer in a small village school. The students were curious and energetic.",
+                    "items": [
+                      {
+                        "stem": "Why did the writer decide to volunteer in the village school?",
+                        "answer_constraints": {
+                          "max_words": 15,
+                          "answer_language": "english"
+                        }
+                      },
+                      {
+                        "stem": "What did the students enjoy most?",
+                        "answer_constraints": {
+                          "max_words": 15,
+                          "answer_language": "english"
+                        }
+                      },
+                      {
+                        "stem": "What did the writer learn from the experience?",
+                        "answer_constraints": {
+                          "max_words": 20,
+                          "answer_language": "english"
+                        }
                       }
-                    },
-                    {
-                      "number": 62,
-                      "stem": "What did the students enjoy most?",
-                      "answer_constraints": {
-                        "max_words": 15,
-                        "answer_language": "english"
-                      }
-                    },
-                    {
-                      "number": 63,
-                      "stem": "What did the writer learn from the experience?",
-                      "answer_constraints": {
-                        "max_words": 20,
-                        "answer_language": "english"
-                      }
-                    }
-                  ]
-                }
+                    ]
+                  }
+                },
+                "numbers": [
+                  61,
+                  62,
+                  63
+                ],
+                "label": "阅读表达"
               }
             ]
           },
@@ -463,32 +541,35 @@
             },
             "questions": [
               {
-                "type": "writing",
-                "number": 66,
-                "label": "应用文写作",
-                "content": {
-                  "instruction": "假定你是李华，请给外教 Chris 写一封邮件。",
-                  "writing_task_type": "practical_writing",
-                  "prompt": {
-                    "role": "李华",
-                    "audience": "外教 Chris",
-                    "situation": "你校将举办英语戏剧节",
-                    "task": "邀请他担任评委",
-                    "requirements": [
-                      "介绍活动时间和地点",
-                      "说明邀请原因",
-                      "期待回复"
-                    ]
-                  },
-                  "answer_constraints": {
-                    "word_count": {
-                      "min": 80,
-                      "max": 120
+                "question_item": {
+                  "id": "q-writing-66",
+                  "type": "writing",
+                  "content": {
+                    "instruction": "假定你是李华，请给外教 Chris 写一封邮件。",
+                    "writing_task_type": "practical_writing",
+                    "prompt": {
+                      "role": "李华",
+                      "audience": "外教 Chris",
+                      "situation": "你校将举办英语戏剧节",
+                      "task": "邀请他担任评委",
+                      "requirements": [
+                        "介绍活动时间和地点",
+                        "说明邀请原因",
+                        "期待回复"
+                      ]
                     },
-                    "language": "english",
-                    "format": "email"
+                    "answer_constraints": {
+                      "word_count": {
+                        "min": 80,
+                        "max": 120
+                      },
+                      "language": "english",
+                      "format": "email"
+                    }
                   }
-                }
+                },
+                "number": 66,
+                "label": "应用文写作"
               }
             ]
           }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Exam Paper IR",
-  "description": "JSON Schema entry point and structure definitions for the Exam Paper IR described by docs/exmapaper.md and linked question-type documents.",
+  "description": "JSON Schema entry point and container structure definitions for the Exam Paper IR described by docs/containers/exam_paper.md and linked question documents.",
   "type": "object",
   "additionalProperties": false,
   "required": ["exam_paper"],
@@ -49,19 +49,46 @@
         "questions": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/question" }
+          "items": { "$ref": "#/$defs/question_instance" }
         }
       }
     },
-    "question": {
-      "oneOf": [
-        { "$ref": "question-types/single_choice.schema.json" },
-        { "$ref": "question-types/reading_single_choice.schema.json" },
-        { "$ref": "question-types/blank_choice.schema.json" },
-        { "$ref": "question-types/shared_option_gap_filling.schema.json" },
-        { "$ref": "question-types/grammar_gap.schema.json" },
-        { "$ref": "question-types/short_answer.schema.json" },
-        { "$ref": "question-types/writing.schema.json" }
+    "question_instance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question_ref": { "$ref": "common.schema.json#/$defs/non_empty_string" },
+        "question_item": { "$ref": "../question.schema.json#/$defs/question_item" },
+        "number": { "$ref": "common.schema.json#/$defs/question_number" },
+        "numbers": { "$ref": "common.schema.json#/$defs/question_numbers" },
+        "label": { "$ref": "common.schema.json#/$defs/non_empty_string" },
+        "score": { "$ref": "common.schema.json#/$defs/score" }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": ["question_ref"],
+              "not": { "required": ["question_item"] }
+            },
+            {
+              "required": ["question_item"],
+              "not": { "required": ["question_ref"] }
+            }
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "required": ["number"],
+              "not": { "required": ["numbers"] }
+            },
+            {
+              "required": ["numbers"],
+              "not": { "required": ["number"] }
+            }
+          ]
+        }
       ]
     }
   }

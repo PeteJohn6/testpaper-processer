@@ -1,21 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Exam Paper IR Reading Single Choice Question",
-  "$ref": "#/$defs/reading_single_choice_question",
+  "title": "Question IR Reading Single Choice Content",
+  "$ref": "#/$defs/reading_single_choice_content",
   "$defs": {
-    "reading_single_choice_question": {
-      "allOf": [
-        { "$ref": "../common.schema.json#/$defs/question_base_numbers" },
-        {
-          "$comment": "Each item number should be contained in question.numbers; enforce this with semantic validators if needed.",
-          "type": "object",
-          "properties": {
-            "type": { "const": "reading_single_choice" },
-            "content": { "$ref": "#/$defs/reading_single_choice_content" }
-          }
-        }
-      ]
-    },
     "reading_single_choice_content": {
       "type": "object",
       "additionalProperties": false,
@@ -34,9 +21,8 @@
     "reading_single_choice_item": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["number", "stem", "options"],
+      "required": ["stem", "options"],
       "properties": {
-        "number": { "$ref": "../common.schema.json#/$defs/question_number" },
         "stem": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
         "options": { "$ref": "../components.schema.json#/$defs/single_select_options" }
       }

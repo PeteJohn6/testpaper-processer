@@ -1,4 +1,4 @@
-# Exam Paper IR Components
+# Question IR Components
 
 本文档只承载跨题型复用组件。当前只定义一个组件：`single_select_options`。
 

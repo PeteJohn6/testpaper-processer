@@ -1,21 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Exam Paper IR Blank Choice Question",
-  "$ref": "#/$defs/blank_choice_question",
+  "title": "Question IR Blank Choice Content",
+  "$ref": "#/$defs/blank_choice_content",
   "$defs": {
-    "blank_choice_question": {
-      "allOf": [
-        { "$ref": "../common.schema.json#/$defs/question_base_numbers" },
-        {
-          "$comment": "The set of blank placeholders should match content.items[].number and be contained in question.numbers.",
-          "type": "object",
-          "properties": {
-            "type": { "const": "blank_choice" },
-            "content": { "$ref": "#/$defs/blank_choice_content" }
-          }
-        }
-      ]
-    },
     "blank_choice_content": {
       "type": "object",
       "additionalProperties": false,
@@ -34,9 +21,9 @@
     "blank_choice_item": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["number", "options"],
+      "required": ["blank_ref", "options"],
       "properties": {
-        "number": { "$ref": "../common.schema.json#/$defs/question_number" },
+        "blank_ref": { "$ref": "../common.schema.json#/$defs/blank_ref" },
         "options": { "$ref": "../components.schema.json#/$defs/single_select_options" }
       }
     }

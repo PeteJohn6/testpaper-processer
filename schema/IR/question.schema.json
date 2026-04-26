@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Question IR",
+  "$ref": "#/$defs/question_item",
+  "$defs": {
+    "question_type": {
+      "enum": [
+        "single_choice",
+        "reading_single_choice",
+        "blank_choice",
+        "shared_option_gap_filling",
+        "grammar_gap",
+        "short_answer",
+        "writing"
+      ]
+    },
+    "question_metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "question_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "content"],
+      "properties": {
+        "id": { "$ref": "question/common.schema.json#/$defs/non_empty_string" },
+        "type": { "$ref": "#/$defs/question_type" },
+        "metadata": { "$ref": "#/$defs/question_metadata" },
+        "content": { "type": "object" }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "type": { "const": "single_choice" },
+            "content": { "$ref": "question/question-types/single_choice.schema.json#/$defs/single_choice_content" }
+          }
+        },
+        {
+          "properties": {
+            "type": { "const": "reading_single_choice" },
+            "content": { "$ref": "question/question-types/reading_single_choice.schema.json#/$defs/reading_single_choice_content" }
+          }
+        },
+        {
+          "properties": {
+            "type": { "const": "blank_choice" },
+            "content": { "$ref": "question/question-types/blank_choice.schema.json#/$defs/blank_choice_content" }
+          }
+        },
+        {
+          "properties": {
+            "type": { "const": "shared_option_gap_filling" },
+            "content": { "$ref": "question/question-types/shared_option_gap_filling.schema.json#/$defs/shared_option_gap_filling_content" }
+          }
+        },
+        {
+          "properties": {
+            "type": { "const": "grammar_gap" },
+            "content": { "$ref": "question/question-types/grammar_gap.schema.json#/$defs/grammar_gap_content" }
+          }
+        },
+        {
+          "properties": {
+            "type": { "const": "short_answer" },
+            "content": { "$ref": "question/question-types/short_answer.schema.json#/$defs/short_answer_content" }
+          }
+        },
+        {
+          "properties": {
+            "type": { "const": "writing" },
+            "content": { "$ref": "question/question-types/writing.schema.json#/$defs/writing_content" }
+          }
+        }
+      ]
+    }
+  }
+}

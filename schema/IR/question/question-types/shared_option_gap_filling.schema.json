@@ -1,22 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Exam Paper IR Shared Option Gap Filling Question",
-  "$ref": "#/$defs/shared_option_gap_filling_question",
+  "title": "Question IR Shared Option Gap Filling Content",
+  "$ref": "#/$defs/shared_option_gap_filling_content",
   "$defs": {
-    "shared_option_gap_filling_question": {
-      "allOf": [
-        { "$ref": "../common.schema.json#/$defs/question_base_numbers" },
-        {
-          "$comment": "allowed_option_labels should be a subset of option_bank labels; enforce this with semantic validators if needed.",
-          "type": "object",
-          "properties": {
-            "type": { "const": "shared_option_gap_filling" },
-            "content": { "$ref": "#/$defs/shared_option_gap_filling_content" }
-          }
-        }
-      ]
-    },
     "shared_option_gap_filling_content": {
+      "$comment": "allowed_option_labels should be a subset of option_bank labels; enforce this with semantic validators if needed.",
       "type": "object",
       "additionalProperties": false,
       "required": ["source_material", "option_bank", "items"],
@@ -40,9 +28,9 @@
     "shared_option_gap_filling_item": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["number"],
+      "required": ["blank_ref"],
       "properties": {
-        "number": { "$ref": "../common.schema.json#/$defs/question_number" },
+        "blank_ref": { "$ref": "../common.schema.json#/$defs/blank_ref" },
         "allowed_option_labels": {
           "type": "array",
           "minItems": 1,

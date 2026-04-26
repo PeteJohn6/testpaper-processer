@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Question IR Common Definitions",
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blank_source_material": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\{\\{blank:[^}]+\\}\\}"
+    },
+    "blank_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^{}\\s]+$"
+    },
+    "answer_constraints": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "max_words": { "type": "integer", "minimum": 1 },
+        "answer_language": { "$ref": "#/$defs/non_empty_string" },
+        "requires_word_transformation": { "type": "boolean" }
+      }
+    },
+    "writing_answer_constraints": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "word_count": { "$ref": "#/$defs/word_count" },
+        "language": { "$ref": "#/$defs/non_empty_string" },
+        "format": { "$ref": "#/$defs/non_empty_string" },
+        "paragraph_count": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "word_count": {
+      "$comment": "If both min and max exist, min should be less than or equal to max; enforce this with semantic validators if needed.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": { "type": "integer", "minimum": 1 },
+        "max": { "type": "integer", "minimum": 1 }
+      },
+      "minProperties": 1
+    }
+  }
+}

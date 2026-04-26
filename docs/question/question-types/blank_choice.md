@@ -16,14 +16,14 @@
 
 ```json
 {
+  "id": "q-blank-choice-first-meeting",
   "type": "blank_choice",
-  "numbers": [41, 42, 43, 44, 45],
   "content": {
     "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出可以填入空白处的最佳选项。",
-    "source_material": "I still remember the day when I first met Mr. Smith. He looked at me with a warm {{blank:41}}.",
+    "source_material": "I still remember the day when I first met Mr. Smith. He looked at me with a warm {{blank:b1}}.",
     "items": [
       {
-        "number": 41,
+        "blank_ref": "b1",
         "options": [
           {
             "label": "A",
@@ -52,13 +52,13 @@
 
 ## 字段说明
 
-### 公共外壳
+### `question_item`
 
 | 字段 | 类型 | 必需 | 说明 |
 | --- | --- | --- | --- |
+| `id` | string | 是 | 独立题目 ID |
 | `type` | string | 是 | 固定为 `blank_choice` |
-| `numbers` | array | 是 | 当前完形填空覆盖的卷面题号 |
-| `content` | object | 是 | 当前题目自包含内容 |
+| `content` | object | 是 | 当前题目纯内容 |
 
 ### `content`
 
@@ -66,19 +66,21 @@
 | --- | --- | --- | --- |
 | `instruction` | string | 否 | 作答说明；没有独立说明时可省略 |
 | `source_title` | string | 否 | 材料标题；无标题时省略 |
-| `source_material` | string | 是 | 带空格的语篇材料；多段材料用空行 `\n\n` 分隔，空格用 `{{blank:n}}` 占位 |
-| `items` | array | 是 | 每个空格对应的作答点 |
-| `items[].number` | number | 是 | 空格对应卷面题号 |
+| `source_material` | string | 是 | 带空格的语篇材料；多段材料用空行 `\n\n` 分隔，空格用 `{{blank:blank_ref}}` 占位 |
+| `items` | array | 是 | 每个空格对应的有序作答点 |
+| `items[].blank_ref` | string | 是 | 当前内容内部的空格引用，必须匹配材料中的 `{{blank:...}}` |
 | `items[].options` | array | 是 | 当前空格自己的单选选项组 |
+
+## 容器挂载提示
+
+本题型通常包含多个空格作答点。挂载到 `exam_paper` 时，`question_instance.numbers` 按顺序绑定 `content.items[]`；`blank_ref` 不是卷面题号。
 
 ## 题型内校验规则
 
 - `type` 必须是 `blank_choice`。
-- 必须使用 `numbers`，不使用单题 `number`。
 - `content.instruction` 如存在，应是非空文本。
-- `content.source_material` 应是非空文本，并至少包含一个 `{{blank:n}}` 占位符。
-- `content.items[].number` 和材料文本中的 `{{blank:n}}` 应使用同一组卷面题号。
-- 每个 `content.items[].number` 必须出现在 `numbers` 中。
+- `content.source_material` 应是非空文本，并至少包含一个 `{{blank:...}}` 占位符。
+- `content.items[].blank_ref` 和材料文本中的 `{{blank:...}}` 应使用同一组内容内部引用。
 - 每个 `content.items[].options` 必须符合 `single_select_options` 组件规则。
 - `content` 不应包含 `option_bank`。
-- 正确答案不写入试卷 IR。
+- 正确答案不写入 `question_item`。

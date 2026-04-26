@@ -1,20 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Exam Paper IR Writing Question",
-  "$ref": "#/$defs/writing_question",
+  "title": "Question IR Writing Content",
+  "$ref": "#/$defs/writing_content",
   "$defs": {
-    "writing_question": {
-      "allOf": [
-        { "$ref": "../common.schema.json#/$defs/question_base_number" },
-        {
-          "type": "object",
-          "properties": {
-            "type": { "const": "writing" },
-            "content": { "$ref": "#/$defs/writing_content" }
-          }
-        }
-      ]
-    },
     "writing_content": {
       "type": "object",
       "additionalProperties": false,

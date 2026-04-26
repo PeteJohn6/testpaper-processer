@@ -16,12 +16,12 @@
 
 ```json
 {
+  "id": "q-gap-filling-better-habits",
   "type": "shared_option_gap_filling",
-  "numbers": [36, 37, 38, 39, 40],
   "content": {
     "instruction": "根据短文内容，从短文后的选项中选出能填入空白处的最佳选项。选项中有两项为多余选项。",
     "source_title": "How to Build Better Habits",
-    "source_material": "Building better habits is not only about willpower. {{blank:36}}\n\nA clear plan can make the process easier. {{blank:37}}",
+    "source_material": "Building better habits is not only about willpower. {{blank:g1}}\n\nA clear plan can make the process easier. {{blank:g2}}",
     "option_bank": [
       {
         "label": "A",
@@ -54,11 +54,11 @@
     ],
     "items": [
       {
-        "number": 36,
+        "blank_ref": "g1",
         "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
       },
       {
-        "number": 37,
+        "blank_ref": "g2",
         "allowed_option_labels": ["A", "B", "C", "D", "E", "F", "G"]
       }
     ]
@@ -68,13 +68,13 @@
 
 ## 字段说明
 
-### 公共外壳
+### `question_item`
 
 | 字段 | 类型 | 必需 | 说明 |
 | --- | --- | --- | --- |
+| `id` | string | 是 | 独立题目 ID |
 | `type` | string | 是 | 固定为 `shared_option_gap_filling` |
-| `numbers` | array | 是 | 当前题型覆盖的卷面题号 |
-| `content` | object | 是 | 当前题目自包含内容 |
+| `content` | object | 是 | 当前题目纯内容 |
 
 ### `content`
 
@@ -82,24 +82,26 @@
 | --- | --- | --- | --- |
 | `instruction` | string | 否 | 作答说明；没有独立说明时可省略 |
 | `source_title` | string | 否 | 材料标题；无标题时省略 |
-| `source_material` | string | 是 | 带空格的语篇材料；多段材料用空行 `\n\n` 分隔，空格用 `{{blank:n}}` 占位 |
+| `source_material` | string | 是 | 带空格的语篇材料；多段材料用空行 `\n\n` 分隔，空格用 `{{blank:blank_ref}}` 占位 |
 | `option_bank` | array | 是 | 整组题共享的选项池 |
 | `option_bank[].label` | string | 是 | 选项标签 |
 | `option_bank[].content` | string | 是 | 选项内容 |
-| `items` | array | 是 | 每个空格对应的作答点 |
-| `items[].number` | number | 是 | 空格对应卷面题号 |
+| `items` | array | 是 | 每个空格对应的有序作答点 |
+| `items[].blank_ref` | string | 是 | 当前内容内部的空格引用，必须匹配材料中的 `{{blank:...}}` |
 | `items[].allowed_option_labels` | array | 否 | 当前空格允许使用的选项标签；省略时表示可使用整个选项池 |
+
+## 容器挂载提示
+
+本题型通常包含多个空格作答点。挂载到 `exam_paper` 时，`question_instance.numbers` 按顺序绑定 `content.items[]`；`blank_ref` 不是卷面题号。
 
 ## 题型内校验规则
 
 - `type` 必须是 `shared_option_gap_filling`。
-- 必须使用 `numbers`，不使用单题 `number`。
 - `content.instruction` 如存在，应是非空文本。
-- `content.source_material` 应是非空文本，并至少包含一个 `{{blank:n}}` 占位符。
-- `content.items[].number` 和材料文本中的 `{{blank:n}}` 应使用同一组卷面题号。
-- 每个 `content.items[].number` 必须出现在 `numbers` 中。
+- `content.source_material` 应是非空文本，并至少包含一个 `{{blank:...}}` 占位符。
+- `content.items[].blank_ref` 和材料文本中的 `{{blank:...}}` 应使用同一组内容内部引用。
 - `content.option_bank` 必须是非空数组。
 - 同一 `content.option_bank` 内的 `label` 不应重复。
 - `content.items[].allowed_option_labels` 如存在，必须是 `content.option_bank[].label` 的子集。
 - 不要把共享选项池题型拆成多个完全独立的 `single_choice`，否则共享选项和多余选项关系会丢失。
-- 正确答案不写入试卷 IR。
+- 正确答案不写入 `question_item`。

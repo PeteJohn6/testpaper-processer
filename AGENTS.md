@@ -2,15 +2,15 @@
 
 ## 项目核心目的
 
-本项目的核心目的，是定义并维护面向英语试卷的 Exam Paper IR：一种可被程序处理、可复用、可逐步落地为 schema 或处理器实现的试卷中间表示。
+本项目的核心目的，是定义并维护面向英语试题的 Question IR，以及 `exam_paper` 等容器组织形式：一种可被程序处理、可复用、可逐步落地为 schema 或处理器实现的题目与试卷中间表示。
 
-当前设计以 `question.content` 为题目完整内容载体，将作答说明、材料、题干、选项、空格、作答点、写作任务和作答限制收敛到题型内容内部；试卷层级、题号、标签和计分规则则由公共的 `section` / `subsection` / `question` 结构表达。
+当前设计分为 `question_item` / `question_content` / `question_instance` 三层。`question_item.content` 是题目完整内容载体，将作答说明、材料、题干、选项、空格、作答点、写作任务和作答限制收敛到题型内容内部；试卷层级、题号、标签和计分规则则由 `exam_paper` 容器中的 `section` / `subsection` / `question_instance` 结构表达。
 
-本项目现阶段的权威设计来源是 `docs/exmapaper.md` 以及它链接的题型文档。已有 schema 可作为历史实现参考，但不应覆盖当前文档中的设计约束。
+本项目现阶段的权威设计来源是 `docs/question.md`、`docs/question/` 以及 `docs/containers/exam_paper.md`。已有 schema 可作为历史实现参考，但不应覆盖当前文档中的设计约束。
 
 ## 文档导航
 
-试卷表示参照 `docs/exmapaper`。
+题目表示参照 `docs/question.md` 和 `docs/question/`；试卷容器表示参照 `docs/containers/exam_paper.md`。
 
 ## uv 项目声明
 
