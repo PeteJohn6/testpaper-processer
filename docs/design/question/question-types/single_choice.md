@@ -10,7 +10,7 @@
 - 没有共享材料的独立选择题。
 - 独立知识点或语境下的三选一、四选一。
 
-阅读材料下的多道单选题不使用本题型，应使用 [`reading_single_choice`](reading_single_choice.md)。
+阅读材料或听力段落下的多道单选题不使用本题型，应使用 [`source_based_single_choice`](source_based_single_choice.md)。
 
 ## 结构示例
 

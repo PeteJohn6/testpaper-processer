@@ -333,7 +333,7 @@ question-types
 single_choice
 blank_choice
 grammar_gap
-reading_single_choice
+source_based_single_choice
 shared_option_gap_filling
 short_answer
 writing
@@ -435,7 +435,7 @@ IR 应表达语义结构，而不是具体排版。
 
 ```text
 single_choice
-reading_single_choice
+source_based_single_choice
 grammar_gap
 blank_choice
 shared_option_gap_filling
@@ -609,7 +609,7 @@ IR 字段和 schema 文件名优先使用 snake_case。
 ```text
 exam_paper
 single_choice
-reading_single_choice
+source_based_single_choice
 shared_option_gap_filling
 answer_explanation
 language_analysis

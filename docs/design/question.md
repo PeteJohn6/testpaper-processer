@@ -48,7 +48,7 @@ container
 ```json
 {
   "id": "q-reading-expedition-entomology",
-  "type": "reading_single_choice",
+  "type": "source_based_single_choice",
   "metadata": {
     "tags": ["reading", "advertisement"],
     "difficulty": "medium",
@@ -179,7 +179,7 @@ container
 ```json
 [
   "single_choice",
-  "reading_single_choice",
+  "source_based_single_choice",
   "blank_choice",
   "shared_option_gap_filling",
   "grammar_gap",
@@ -191,7 +191,7 @@ container
 | 中文题型 | `type` | `content` 文档 |
 | --- | --- | --- |
 | 普通单选题 | `single_choice` | [question/question-types/single_choice.md](question/question-types/single_choice.md) |
-| 阅读理解单选题 | `reading_single_choice` | [question/question-types/reading_single_choice.md](question/question-types/reading_single_choice.md) |
+| 基于材料/情境的单选题组 | `source_based_single_choice` | [question/question-types/source_based_single_choice.md](question/question-types/source_based_single_choice.md) |
 | 完形填空 | `blank_choice` | [question/question-types/blank_choice.md](question/question-types/blank_choice.md) |
 | 七选五 / 共享选项补全 | `shared_option_gap_filling` | [question/question-types/shared_option_gap_filling.md](question/question-types/shared_option_gap_filling.md) |
 | 语法填空 | `grammar_gap` | [question/question-types/grammar_gap.md](question/question-types/grammar_gap.md) |

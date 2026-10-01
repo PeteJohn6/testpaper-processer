@@ -1,11 +1,11 @@
 <!-- Generated from JSON Schema. Do not edit directly. -->
-<!-- Source: schema/ir/question/question-types/reading_single_choice.schema.json -->
+<!-- Source: schema/ir/question/question-types/source_based_single_choice.schema.json -->
 <!-- Regenerate: uv run python tools/generate_schema_docs.py -->
 
-# Question IR Reading Single Choice Content
+# Question IR Source-Based Single Choice Content
 
-- Source: `schema/ir/question/question-types/reading_single_choice.schema.json`
-- Root type: `$ref` #/$defs/reading_single_choice_content
+- Source: `schema/ir/question/question-types/source_based_single_choice.schema.json`
+- Root type: `$ref` #/$defs/source_based_single_choice_content
 - Required: _None._
 
 ## Properties
@@ -14,7 +14,7 @@ _No direct properties._
 
 ## Definitions
 
-### `reading_single_choice_content`
+### `source_based_single_choice_content`
 
 - Type: object
 - Required: `source_material`, `items`
@@ -26,7 +26,7 @@ _No direct properties._
 | `items` | yes | array |
 | `source_material` | yes | `$ref` ../common.schema.json#/$defs/source_material |
 
-### `reading_single_choice_item`
+### `source_based_single_choice_item`
 
 - Type: object
 - Required: `id`, `stem`, `options`

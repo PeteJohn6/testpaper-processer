@@ -84,7 +84,7 @@ exam_paper
               {
                 "question_item": {
                   "id": "q-reading-expedition-entomology",
-                  "type": "reading_single_choice",
+                  "type": "source_based_single_choice",
                   "content": {
                     "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出最佳选项。",
                     "source_material": {

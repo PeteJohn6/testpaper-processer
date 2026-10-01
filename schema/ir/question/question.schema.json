@@ -6,7 +6,7 @@
     "question_type": {
       "enum": [
         "single_choice",
-        "reading_single_choice",
+        "source_based_single_choice",
         "blank_choice",
         "shared_option_gap_filling",
         "grammar_gap",
@@ -37,8 +37,8 @@
         },
         {
           "properties": {
-            "type": { "const": "reading_single_choice" },
-            "content": { "$ref": "question-types/reading_single_choice.schema.json#/$defs/reading_single_choice_content" }
+            "type": { "const": "source_based_single_choice" },
+            "content": { "$ref": "question-types/source_based_single_choice.schema.json#/$defs/source_based_single_choice_content" }
           }
         },
         {

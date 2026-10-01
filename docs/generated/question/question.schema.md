@@ -37,7 +37,7 @@ _No direct properties._
 
 ### `question_type`
 
-- Type: `enum` "single_choice", "reading_single_choice", "blank_choice", "shared_option_gap_filling", "grammar_gap", "short_answer", "writing"
+- Type: `enum` "single_choice", "source_based_single_choice", "blank_choice", "shared_option_gap_filling", "grammar_gap", "short_answer", "writing"
 - Required: _None._
 
 _No direct properties._

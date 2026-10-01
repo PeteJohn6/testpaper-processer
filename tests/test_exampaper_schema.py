@@ -126,6 +126,70 @@ def test_standalone_question_item_matches_schema(tmp_path: Path) -> None:
     )
 
 
+def test_source_based_single_choice_question_item_matches_schema(tmp_path: Path) -> None:
+    question = {
+        "id": "q-source-based-single-choice-standalone",
+        "type": "source_based_single_choice",
+        "content": {
+            "instruction": "Read the material and choose the best answer.",
+            "source_material": {
+                "id": "src-campus-notice",
+                "text": "The library will close at 5 pm during the winter break.",
+            },
+            "items": [
+                {
+                    "id": "q1",
+                    "stem": "When will the library close?",
+                    "options": [
+                        {"label": "A", "content": "At 4 pm."},
+                        {"label": "B", "content": "At 5 pm."},
+                    ],
+                }
+            ],
+        },
+    }
+
+    run_check_jsonschema(
+        "--schemafile",
+        str(QUESTION_SCHEMA),
+        "--base-uri",
+        QUESTION_SCHEMA.as_uri(),
+        write_temp_json(tmp_path, "source-based-question.json", question),
+    )
+
+
+def test_legacy_source_based_single_choice_name_is_rejected(tmp_path: Path) -> None:
+    question = {
+        "id": "q-source-based-single-choice-legacy-name",
+        "type": "reading" + "_single_choice",
+        "content": {
+            "source_material": {
+                "id": "src-short-reading",
+                "text": "A short reading passage for legacy-name validation.",
+            },
+            "items": [
+                {
+                    "id": "q1",
+                    "stem": "What is this passage for?",
+                    "options": [
+                        {"label": "A", "content": "Validation."},
+                        {"label": "B", "content": "Scoring."},
+                    ],
+                }
+            ],
+        },
+    }
+
+    result = run_check_jsonschema_result(
+        "--schemafile",
+        str(QUESTION_SCHEMA),
+        "--base-uri",
+        QUESTION_SCHEMA.as_uri(),
+        write_temp_json(tmp_path, "legacy-source-based-question.json", question),
+    )
+    assert result.returncode != 0, result.stdout
+
+
 def test_question_id_instance_matches_schema(tmp_path: Path) -> None:
     paper = {
         "exam_paper": {
@@ -157,6 +221,76 @@ def test_question_id_instance_matches_schema(tmp_path: Path) -> None:
         "--base-uri",
         EXAM_PAPER_SCHEMA.as_uri(),
         write_temp_json(tmp_path, "paper.json", paper),
+    )
+
+
+def test_source_based_single_choice_group_instance_uses_numbers(tmp_path: Path) -> None:
+    paper = {
+        "exam_paper": {
+            "metadata": {"subject": "english"},
+            "notices": [],
+            "sections": [
+                {
+                    "title": "第一部分",
+                    "subsections": [
+                        {
+                            "title": "第二节",
+                            "questions": [
+                                {
+                                    "question_id": "q-listening-8-10",
+                                    "question_item": {
+                                        "id": "q-listening-8-10",
+                                        "type": "source_based_single_choice",
+                                        "content": {
+                                            "instruction": "听第7段录音，回答第8至10题。",
+                                            "source_material": {
+                                                "id": "src-listening-7",
+                                                "text": "试卷图片未提供听力原文；该题组来源为第7段录音。",
+                                            },
+                                            "items": [
+                                                {
+                                                    "id": "q8",
+                                                    "stem": "What is the man doing right now?",
+                                                    "options": [
+                                                        {"label": "A", "content": "Decorating his office."},
+                                                        {"label": "B", "content": "Buying furniture."},
+                                                    ],
+                                                },
+                                                {
+                                                    "id": "q9",
+                                                    "stem": "What is the man's friend expert in?",
+                                                    "options": [
+                                                        {"label": "A", "content": "Design."},
+                                                        {"label": "B", "content": "Management."},
+                                                    ],
+                                                },
+                                                {
+                                                    "id": "q10",
+                                                    "stem": "How does the man sound?",
+                                                    "options": [
+                                                        {"label": "A", "content": "Respectful."},
+                                                        {"label": "B", "content": "Encouraging."},
+                                                    ],
+                                                },
+                                            ],
+                                        },
+                                    },
+                                    "numbers": [8, 9, 10],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        }
+    }
+
+    run_check_jsonschema(
+        "--schemafile",
+        str(EXAM_PAPER_SCHEMA),
+        "--base-uri",
+        EXAM_PAPER_SCHEMA.as_uri(),
+        write_temp_json(tmp_path, "source-based-group-paper.json", paper),
     )
 
 
@@ -314,7 +448,7 @@ def test_language_analysis_rejects_question_binding(tmp_path: Path) -> None:
                     },
                     "term": "expedition",
                     "explanation": "A journey made for a particular purpose.",
-                    "question_type": "reading_single_choice",
+                    "question_type": "source_based_single_choice",
                 }
             ]
         }
