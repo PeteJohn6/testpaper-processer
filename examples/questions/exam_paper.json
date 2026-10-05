@@ -1,0 +1,26 @@
+{
+  "exam_paper": {
+    "metadata": {
+      "exam_name": "普通高等学校招生全国统一考试",
+      "year": 2025
+    },
+    "notices": "本试卷分选择题和非选择题两部分。",
+    "sections": [
+      {
+        "title": "第二部分 阅读理解",
+        "subsections": [
+          {
+            "title": "第一节",
+            "score": {
+              "per_item": 2.5,
+              "total": 7.5
+            },
+            "questions": [
+              "q-reading-single-choice-21-23"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

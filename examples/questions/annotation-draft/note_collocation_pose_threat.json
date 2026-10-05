@@ -1,0 +1,14 @@
+{
+  "id": "note_pose_threat",
+  "type": "collocation",
+  "text": "pose a threat",
+  "senses": [
+    {
+      "id": "present_danger",
+      "meaning": "构成威胁",
+      "definition": "to create or present a danger",
+      "usage": "pose a threat to ...",
+      "example": "Climate change poses a serious threat to coastal communities."
+    }
+  ]
+}

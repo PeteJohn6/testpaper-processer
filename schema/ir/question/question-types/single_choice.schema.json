@@ -8,7 +8,6 @@
       "additionalProperties": false,
       "required": ["stem", "options"],
       "properties": {
-        "instruction": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
         "stem": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
         "options": { "$ref": "../components.schema.json#/$defs/single_select_options" }
       }

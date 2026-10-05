@@ -1,0 +1,13 @@
+{
+  "id": "note_after_doing",
+  "type": "phrase",
+  "text": "after doing ...",
+  "senses": [
+    {
+      "id": "sequence",
+      "meaning": "做完……之后",
+      "usage": "after 后接动词的 -ing 形式，表示该动作发生在主句动作之前。",
+      "example": "After checking the weather, we changed our plan."
+    }
+  ]
+}

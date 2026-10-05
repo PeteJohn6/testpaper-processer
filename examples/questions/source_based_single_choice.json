@@ -1,0 +1,75 @@
+{
+  "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出最佳选项。",
+  "source_material": {
+    "title": "Expedition Entomology",
+    "text": "Expedition Entomology is a programme designed for students who want to explore insects in the field. Participants spend mornings observing insects outdoors and afternoons recording what they have found."
+  },
+  "items": [
+    {
+      "id": "q21",
+      "stem": "Who is Expedition Entomology most suitable for?",
+      "options": [
+        {
+          "label": "A",
+          "content": "Students interested in insects."
+        },
+        {
+          "label": "B",
+          "content": "People looking for a quiet holiday."
+        },
+        {
+          "label": "C",
+          "content": "Teachers planning a lecture."
+        },
+        {
+          "label": "D",
+          "content": "Families with young children."
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "stem": "What will participants probably do?",
+      "options": [
+        {
+          "label": "A",
+          "content": "Observe insects outdoors."
+        },
+        {
+          "label": "B",
+          "content": "Write a travel guide."
+        },
+        {
+          "label": "C",
+          "content": "Organize a concert."
+        },
+        {
+          "label": "D",
+          "content": "Design a classroom."
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "stem": "What is the text mainly about?",
+      "options": [
+        {
+          "label": "A",
+          "content": "A field learning programme."
+        },
+        {
+          "label": "B",
+          "content": "A school sports meeting."
+        },
+        {
+          "label": "C",
+          "content": "A city transport plan."
+        },
+        {
+          "label": "D",
+          "content": "A public library rule."
+        }
+      ]
+    }
+  ]
+}

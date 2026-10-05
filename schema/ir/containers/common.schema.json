@@ -6,25 +6,27 @@
       "type": "string",
       "minLength": 1
     },
-    "question_number": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "question_numbers": {
-      "type": "array",
-      "minItems": 1,
-      "uniqueItems": true,
-      "items": { "$ref": "#/$defs/question_number" }
-    },
     "metadata": {
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "subject": { "$ref": "#/$defs/non_empty_string" },
-        "exam_name": { "$ref": "#/$defs/non_empty_string" },
-        "year": { "type": "integer", "minimum": 1 },
-        "region": { "$ref": "#/$defs/non_empty_string" },
-        "date": { "type": "string", "format": "date" }
+        "subject": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "exam_name": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "region": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
       }
     },
     "score": {
@@ -32,34 +34,74 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["per_item", "total"],
+          "required": [
+            "per_item",
+            "total"
+          ],
           "properties": {
-            "per_item": { "type": "number", "exclusiveMinimum": 0 },
-            "total": { "type": "number", "exclusiveMinimum": 0 }
+            "per_item": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "total": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["total", "items"],
+          "required": [
+            "total",
+            "items"
+          ],
           "properties": {
-            "total": { "type": "number", "exclusiveMinimum": 0 },
+            "total": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
             "items": {
               "type": "array",
               "minItems": 1,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["number", "score"],
+                "required": [
+                  "number",
+                  "score"
+                ],
                 "properties": {
-                  "number": { "$ref": "#/$defs/question_number" },
-                  "score": { "type": "number", "exclusiveMinimum": 0 }
+                  "number": {
+                    "$ref": "#/$defs/question_number"
+                  },
+                  "score": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
                 }
               }
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total"
+          ],
+          "properties": {
+            "total": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
         }
       ]
+    },
+    "question_number": {
+      "type": "integer",
+      "minimum": 1
     }
   }
 }

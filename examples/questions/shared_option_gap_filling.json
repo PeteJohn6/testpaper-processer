@@ -1,0 +1,38 @@
+{
+  "instruction": "根据短文内容，从短文后的选项中选出能填入空白处的最佳选项。选项中有两项为多余选项。",
+  "source_material": {
+    "title": "How to Build Better Habits",
+    "text": "Building better habits is not only about willpower. {{blank:gap36}}\n\nA clear plan can make the process easier. {{blank:gap37}}\n\nYour surroundings also shape your choices. {{blank:gap38}}\n\nProgress is easier to see when you record it. {{blank:gap39}}\n\nFinally, review your habit every week. {{blank:gap40}}"
+  },
+  "option_bank": [
+    {
+      "label": "A",
+      "content": "Start with a small and specific action."
+    },
+    {
+      "label": "B",
+      "content": "However, not every habit is worth keeping."
+    },
+    {
+      "label": "C",
+      "content": "This is why environment matters."
+    },
+    {
+      "label": "D",
+      "content": "Track your progress in a visible way."
+    },
+    {
+      "label": "E",
+      "content": "The same idea applies to study habits."
+    },
+    {
+      "label": "F",
+      "content": "People often ignore this simple step."
+    },
+    {
+      "label": "G",
+      "content": "A habit becomes easier when it has a clear cue."
+    }
+  ],
+  "items": ["gap36", "gap37", "gap38", "gap39", "gap40"]
+}

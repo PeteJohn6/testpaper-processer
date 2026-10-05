@@ -1,0 +1,113 @@
+{
+  "instruction": "阅读下面短文，从每题所给的A、B、C和D四个选项中选出可以填入空白处的最佳选项。",
+  "source_material": {
+    "text": "I still remember the day when I first met Mr. Smith. He looked at me with a warm {{blank:b41}}. His words gave me {{blank:b42}}. Later, I learned to face each {{blank:b43}} with patience, to ask for {{blank:b44}} when needed, and to keep moving {{blank:b45}}."
+  },
+  "items": [
+    {
+      "id": "b41",
+      "options": [
+        {
+          "label": "A",
+          "content": "smile"
+        },
+        {
+          "label": "B",
+          "content": "voice"
+        },
+        {
+          "label": "C",
+          "content": "step"
+        },
+        {
+          "label": "D",
+          "content": "idea"
+        }
+      ]
+    },
+    {
+      "id": "b42",
+      "options": [
+        {
+          "label": "A",
+          "content": "courage"
+        },
+        {
+          "label": "B",
+          "content": "noise"
+        },
+        {
+          "label": "C",
+          "content": "weather"
+        },
+        {
+          "label": "D",
+          "content": "paper"
+        }
+      ]
+    },
+    {
+      "id": "b43",
+      "options": [
+        {
+          "label": "A",
+          "content": "challenge"
+        },
+        {
+          "label": "B",
+          "content": "ticket"
+        },
+        {
+          "label": "C",
+          "content": "window"
+        },
+        {
+          "label": "D",
+          "content": "camera"
+        }
+      ]
+    },
+    {
+      "id": "b44",
+      "options": [
+        {
+          "label": "A",
+          "content": "help"
+        },
+        {
+          "label": "B",
+          "content": "salt"
+        },
+        {
+          "label": "C",
+          "content": "music"
+        },
+        {
+          "label": "D",
+          "content": "light"
+        }
+      ]
+    },
+    {
+      "id": "b45",
+      "options": [
+        {
+          "label": "A",
+          "content": "forward"
+        },
+        {
+          "label": "B",
+          "content": "outside"
+        },
+        {
+          "label": "C",
+          "content": "nearby"
+        },
+        {
+          "label": "D",
+          "content": "early"
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,6 @@
   "$ref": "#/$defs/shared_option_gap_filling_content",
   "$defs": {
     "shared_option_gap_filling_content": {
-      "$comment": "allowed_option_labels should be a subset of option_bank labels; enforce this with semantic validators if needed.",
       "type": "object",
       "additionalProperties": false,
       "required": ["source_material", "option_bank", "items"],
@@ -18,23 +17,11 @@
           "items": { "$ref": "../components.schema.json#/$defs/option" }
         },
         "items": {
-          "type": "array",
-          "minItems": 1,
-          "items": { "$ref": "#/$defs/shared_option_gap_filling_item" }
-        }
-      }
-    },
-    "shared_option_gap_filling_item": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id"],
-      "properties": {
-        "id": { "$ref": "../common.schema.json#/$defs/item_id" },
-        "allowed_option_labels": {
+          "$comment": "Ordered answer-point IDs matching blank markers in source_material.text; every point uses the full option_bank.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "$ref": "../common.schema.json#/$defs/non_empty_string" }
+          "items": { "$ref": "../common.schema.json#/$defs/item_id" }
         }
       }
     }

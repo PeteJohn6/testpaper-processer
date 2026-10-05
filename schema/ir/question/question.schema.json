@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Question IR",
-  "$ref": "#/$defs/question_item",
+  "description": "Independent question entity with id, type, optional metadata, and content defined by the selected question type. Type-specific Schema entry points validate content objects directly.",
+  "$ref": "#/$defs/question",
   "$defs": {
     "question_type": {
       "enum": [
@@ -16,9 +17,15 @@
     },
     "question_metadata": {
       "type": "object",
-      "additionalProperties": true
+      "additionalProperties": true,
+      "properties": {
+        "source": {
+          "$ref": "common.schema.json#/$defs/non_empty_string",
+          "description": "Source identifier string; no encoding format or cross-object resolution is defined here."
+        }
+      }
     },
-    "question_item": {
+    "question": {
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "type", "content"],

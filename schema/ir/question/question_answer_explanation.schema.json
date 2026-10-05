@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Answer Explanation IR",
-  "description": "Companion structure for answers, explanations, distractor analysis, reference answers, and scoring rubrics. It references question_instance.question_id and optional content.items[].id without embedding question content.",
+  "description": "Companion structure for answers, explanations, distractor analysis, reference answers, and scoring rubrics. It references question.id through target.question_id and optional answer-point IDs through target.item_id (content.items[] strings for shared_option_gap_filling, content.items[].id otherwise) without embedding question content.",
   "type": "object",
   "additionalProperties": false,
   "required": ["answer_explanation"],

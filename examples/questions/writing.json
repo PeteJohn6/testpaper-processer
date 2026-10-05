@@ -1,0 +1,19 @@
+{
+  "instruction": "假定你是李华，请给外教 Chris 写一封邮件。",
+  "writing_task_type": "practical_writing",
+  "prompt": {
+    "role": "李华",
+    "audience": "外教 Chris",
+    "situation": "你校将举办英语戏剧节",
+    "task": "邀请他担任评委",
+    "requirements": ["介绍活动时间和地点", "说明邀请原因", "期待回复"]
+  },
+  "answer_constraints": {
+    "word_count": {
+      "min": 80,
+      "max": 120
+    },
+    "language": "english",
+    "format": "email"
+  }
+}

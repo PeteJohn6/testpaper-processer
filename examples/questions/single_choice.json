@@ -1,0 +1,17 @@
+{
+  "stem": "What will the woman probably do this afternoon?",
+  "options": [
+    {
+      "label": "A",
+      "content": "Visit a museum."
+    },
+    {
+      "label": "B",
+      "content": "Finish her homework."
+    },
+    {
+      "label": "C",
+      "content": "Play tennis."
+    }
+  ]
+}
