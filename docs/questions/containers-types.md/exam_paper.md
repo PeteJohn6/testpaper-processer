@@ -1,4 +1,4 @@
-# Exam Paper Container IR
+# 试卷容器：exam_paper
 
 本文档描述 `exam_paper` 试卷容器。独立题目模型见 [question.md](../question.md)。容器负责章节、题目引用顺序和小节计分；题目正文由独立的 `question` 保存。
 
@@ -23,7 +23,7 @@ exam_paper
 | `notices` | string | 是 | 卷首说明、答题要求等；多段说明在字符串中换行 |
 | `sections` | array | 是 | 非空的大题 / 部分数组 |
 
-[设计案例 `containers.exam_paper-1`](../../../examples/questions/containers/exam_paper-1.json)引用一个包含两个作答点的阅读题组，每个作答点 2.5 分，总计 5 分。
+[试卷案例](../../../examples/questions/exam_paper.json)展示章节、题目引用与均分计分。
 
 ## 3. 章节与题目引用
 
@@ -60,15 +60,15 @@ exam_paper
 
 非均分项必须引用当前小节中的题目。题目有 `content.items[]` 时必须提供存在的 `item_id`；没有该数组时省略 `item_id`。计分项应按题目引用及其作答点顺序完整列出，且分值之和等于 `total`。重复题目引用无法通过稳定 ID 区分各次出现，非均分计分不支持这种情况。
 
-均分案例见 [components.exam_paper-3](../../../examples/questions/components/exam_paper-3.json)；非均分案例见 [components.exam_paper-4](../../../examples/questions/components/exam_paper-4.json)。
+均分表达见 [试卷案例](../../../examples/questions/exam_paper.json)。
 
-## 5. 题型、答案与语言分析
+## 5. 关联对象
 
-题型内容由 [题目模型的题型索引](../question.md#5-题型索引)导航，复用组件见 [共享组件](../question/components.md)。`exam_paper` 不定义题型内容。
+题型内容由 [题目模型的题型索引](../question.md#2-题型索引)导航，复用组件见 [共享组件](../question/components.md)。`exam_paper` 不定义题型内容。
 
-试卷不保存正确答案。答案、解析和评分细则进入独立的 `answer_explanation` companion 文件，通过 `target.question_id` 与可选 `target.item_id` 定位。
+试卷不保存正确答案。答案、解析和评分细则与题目及作答点关联；既有文件表达和存储映射见 [数据库设计](../database.md#既有数据表达约定)。
 
-题目级语言分析按同一个题目 ID 加载，通过文本路径和 token 区间定位正文。旧 fragment 方案及新方案的结构检查缺口见 [语言分析](../question/language_analysis.md)。
+学习相关对象分别见 [marking](../marking.md)、[annotation](../annotation.md) 与 [note](../note.md)。容器的组织职责与这些对象的内容职责分别定义，不在本文件展开原文定位或笔记结构。
 
 ## 6. JSON Schema 与语义检查
 

@@ -1,4 +1,4 @@
-# Question IR
+# 题目：question
 
 本文档定义独立题目实体的 `id`、`type`、`metadata` 字段及关联方式。`content` 的具体结构由对应 `type` 的题型文档定义。
 
@@ -61,6 +61,6 @@ question
 
 ## 3. 答案与解析
 
-`question` 不保存正确答案。答案、解析、评分细则进入独立的 `answer_explanation` companion 文件，并通过 `target.question_id` 与可选 `target.item_id` 定位。多作答点题目的单题答案应使用 `question_id + item_id` 定位。
+`question` 不保存正确答案。答案、解析、评分细则属于关联的 `answer_explanation`。多作答点题目的单题答案需要明确对应的题目和作答点；既有文件表达及存储映射见 [数据库设计](database.md#既有数据表达约定)。
 
-语言分析通过 `language_analysis.question_id` 关联题目，再通过 `target.text_path`、分词标识和 token 区间定位正文。结构与语义检查见 [语言分析](question/language_analysis.md)。
+疑问标记、学习批注和笔记的职责分别见 [marking](marking.md)、[annotation](annotation.md) 与 [note](note.md)，共用定位说明见 [文本定位](text_location.md)。此处只提供对象导航，不规定关联字段在数据库或内容 JSON 中如何保存。

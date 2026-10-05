@@ -1,0 +1,52 @@
+{
+  "id": "q-grammar-gap-56-60",
+  "type": "grammar_gap",
+  "metadata": {
+    "source": "jiangsu-2026-00000"
+  },
+  "content": {
+    "instruction": "阅读下面短文，在空白处填入1个适当的单词或括号内单词的正确形式。",
+    "source_material": {
+      "text": "The city has become one of the most popular places {{blank:gram56}} tourists.\n\nMany visitors are deeply {{blank:gram57}} (impress) by its history. Local guides {{blank:gram58}} (offer) walks every weekend. The old market is {{blank:gram59}} busy that people arrive early. A new museum opened {{blank:gram60}} May."
+    },
+    "items": [
+      {
+        "id": "gram56",
+        "prompt_word": null,
+        "answer_constraints": {
+          "max_words": 1
+        }
+      },
+      {
+        "id": "gram57",
+        "prompt_word": "impress",
+        "answer_constraints": {
+          "max_words": 1,
+          "requires_word_transformation": true
+        }
+      },
+      {
+        "id": "gram58",
+        "prompt_word": "offer",
+        "answer_constraints": {
+          "max_words": 1,
+          "requires_word_transformation": true
+        }
+      },
+      {
+        "id": "gram59",
+        "prompt_word": null,
+        "answer_constraints": {
+          "max_words": 1
+        }
+      },
+      {
+        "id": "gram60",
+        "prompt_word": null,
+        "answer_constraints": {
+          "max_words": 1
+        }
+      }
+    ]
+  }
+}
