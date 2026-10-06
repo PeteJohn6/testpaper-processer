@@ -64,6 +64,15 @@ container（type = exam_paper）
 
 均分表达见 [试卷类型案例](../../../examples/questions/container-type/exampaper.json)。
 
+该案例为满分 30 分的题型综合示例卷，题目导入上下文使用下列 ID。各题型文件只保存 content，导入时由上下文提供对应 type 和 question_id，不在容器中复制题目正文。
+
+| question_id | 题型内容案例 | 作答点数 | 小节总分 |
+| --- | --- | --- | --- |
+| `q-reading-single-choice-21-23` | [source_based_single_choice](../../../examples/questions/question-type/source_based_single_choice.json) | 3 | 7.5 |
+| `q-shared-option-gap-36-40` | [shared_option_gap_filling](../../../examples/questions/question-type/shared_option_gap_filling.json) | 5 | 10 |
+| `q-blank-choice-41-45` | [blank_choice](../../../examples/questions/question-type/blank_choice.json) | 5 | 5 |
+| `q-grammar-gap-56-60` | [grammar_gap](../../../examples/questions/question-type/grammar_gap.json) | 5 | 7.5 |
+
 ## 5. 关联对象
 
 题型内容由 [题型索引](../question.md#题型索引)导航，复用组件见 [共享组件](../question-types/components.md)。exam_paper 不定义题型内容。

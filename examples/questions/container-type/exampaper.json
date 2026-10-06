@@ -1,0 +1,54 @@
+{
+  "exam_paper": {
+    "metadata": {
+      "exam_name": "高中英语题型综合练习（示例卷）",
+      "subject": "英语",
+      "year": 2026
+    },
+    "notices": "本卷为题型结构示例，包含阅读理解、语言运用和写作三部分，满分45分。\n请按题目要求作答，选择题填写选项字母，语法填空和写作题填写英文答案。",
+    "sections": [
+      {
+        "title": "第一部分 阅读理解",
+        "subsections": [
+          {
+            "title": "第一节 短文阅读",
+            "score": {
+              "per_item": 2.5,
+              "total": 7.5
+            },
+            "questions": ["q-reading-single-choice-21-23"]
+          },
+          {
+            "title": "第二节 七选五",
+            "score": {
+              "per_item": 2,
+              "total": 10
+            },
+            "questions": ["q-shared-option-gap-36-40"]
+          }
+        ]
+      },
+      {
+        "title": "第二部分 语言运用",
+        "subsections": [
+          {
+            "title": "第一节 完形填空",
+            "score": {
+              "per_item": 1,
+              "total": 5
+            },
+            "questions": ["q-blank-choice-41-45"]
+          },
+          {
+            "title": "第二节 语法填空",
+            "score": {
+              "per_item": 1.5,
+              "total": 7.5
+            },
+            "questions": ["q-grammar-gap-56-60"]
+          }
+        ]
+      }
+    ]
+  }
+}
