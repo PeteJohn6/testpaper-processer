@@ -1,0 +1,26 @@
+{
+  "type": "exam_paper",
+  "metadata": {
+    "exam_name": "旅行阅读练习"
+  },
+  "content": {
+    "notices": "Read the passage and answer the question.",
+    "sections": [
+      {
+        "title": "阅读理解",
+        "subsections": [
+          {
+            "title": "旅行",
+            "score": {
+              "per_item": 2.5,
+              "total": 2.5
+            },
+            "questions": [
+              "q-travel-annotations"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

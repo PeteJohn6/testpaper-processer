@@ -1,5 +1,4 @@
 {
-  "question_id": "q-travel-annotations",
   "marking": [
     {
       "path": "source_material.text",
@@ -24,8 +23,7 @@
       "context": "Our plane took off before sunrise.",
       "match": ["took off"],
       "note_ref": "note_take_off.departure",
-      "explanation": "这里指去程飞机在日出前起飞；took 是 take 的过去式。",
-      "marking_id": "mark_departure"
+      "explanation": "这里指去程飞机在日出前起飞；took 是 take 的过去式。"
     },
     {
       "path": "source_material.text",
@@ -53,16 +51,14 @@
       "context": "I gave the plan up after checking the weather.",
       "match": ["gave", "up"],
       "note_ref": "note_give_up.abandon_plan",
-      "explanation": "这里指放弃计划，宾语 the plan 位于 gave 与 up 之间。",
-      "marking_id": "mark_plan_sentence"
+      "explanation": "这里指放弃计划，宾语 the plan 位于 gave 与 up 之间。"
     },
     {
       "path": "source_material.text",
       "context": "I gave the plan up after checking the weather.",
       "match": ["after checking the weather"],
       "note_ref": "note_after_doing.sequence",
-      "explanation": "这里表示先查看天气，再放弃计划；checking the weather 的执行者也是 I。",
-      "marking_id": "mark_plan_sentence"
+      "explanation": "这里表示先查看天气，再放弃计划；checking the weather 的执行者也是 I。"
     }
   ]
 }

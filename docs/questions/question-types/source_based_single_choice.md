@@ -1,6 +1,6 @@
 # 基于材料/情境的单选题组：`source_based_single_choice`
 
-本文档定义 `type = source_based_single_choice` 对应的 `content`。题目顶层字段见 [题目模型](../../question.md)。
+本文档定义 `type = source_based_single_choice` 对应的 `content`。题目顶层字段见 [题目模型](../question.md)。
 
 ## 适用范围
 
@@ -18,7 +18,7 @@
 
 阅读题组：
 
-[设计案例 `source_based_single_choice`](../../../../examples/questions/source_based_single_choice.json)。
+[设计案例 `source_based_single_choice`](../../../examples/questions/question-type/source_based_single_choice.json)。
 
 当前保留的案例为阅读题组，尚无独立的完整听力题组案例。
 
@@ -31,9 +31,9 @@
 | `items` | array | 是 | 非空的有序单选作答点数组 |
 | `items[].id` | string | 是 | 当前内容内唯一的作答点标识 |
 | `items[].stem` | string | 是 | 非空的问题文本 |
-| `items[].options` | array | 是 | 当前作答点的单选选项组，使用 [`single_select_options`](../components.md#single_select_options) 组件 |
+| `items[].options` | array | 是 | 当前作答点的单选选项组，使用 [`single_select_options`](components.md#single_select_options) 组件 |
 
-`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。语言分析直接定位题目中的原始文本。
+`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。学生的疑问标记与学习批注定位题目中的原始文本，见 [marking-annotation](../marking-annotation.md)。
 
 没有听力原文时，`source_material.text` 应写入明确占位说明，避免把共享录音情境拆散到多个独立 `single_choice` 题目中。
 

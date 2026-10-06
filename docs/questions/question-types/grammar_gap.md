@@ -1,6 +1,6 @@
 # 语法填空：`grammar_gap`
 
-本文档定义 `type = grammar_gap` 对应的 `content`。题目顶层字段见 [题目模型](../../question.md)。
+本文档定义 `type = grammar_gap` 对应的 `content`。题目顶层字段见 [题目模型](../question.md)。
 
 ## 适用范围
 
@@ -15,7 +15,7 @@
 
 ## 结构示例
 
-[完整语法填空案例](../../../../examples/questions/grammar_gap.json)展示不带提示词和词形转换两种空格。
+[完整语法填空案例](../../../examples/questions/question-type/grammar_gap.json)展示不带提示词和词形转换两种空格。
 
 ## `content` 字段
 
@@ -28,7 +28,7 @@
 | `items[].prompt_word` | string/null | 否 | 提示词；无提示词时为 `null` |
 | `items[].answer_constraints` | object | 否 | 作答限制，如最大词数、是否需要词形变化 |
 
-`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。语言分析直接定位题目中的原始文本。
+`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。学生的疑问标记与学习批注定位题目中的原始文本，见 [marking-annotation](../marking-annotation.md)。
 
 ## 题型内校验规则
 

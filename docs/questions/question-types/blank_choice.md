@@ -1,6 +1,6 @@
 # 完形填空：`blank_choice`
 
-本文档定义 `type = blank_choice` 对应的 `content`。题目顶层字段见 [题目模型](../../question.md)。
+本文档定义 `type = blank_choice` 对应的 `content`。题目顶层字段见 [题目模型](../question.md)。
 
 ## 适用范围
 
@@ -16,9 +16,9 @@
 
 ## 结构示例
 
-[设计案例 `blank_choice`](../../../../examples/questions/blank_choice.json)。
+[设计案例 `blank_choice`](../../../examples/questions/question-type/blank_choice.json)。
 
-每个 `content.items[].options` 使用 [`single_select_options`](../components.md#single_select_options) 组件。
+每个 `content.items[].options` 使用 [`single_select_options`](components.md#single_select_options) 组件。
 
 ## `content` 字段
 
@@ -30,7 +30,7 @@
 | `items[].id` | string | 是 | 当前空格作答点稳定标识，必须匹配材料中的 `{{blank:...}}` |
 | `items[].options` | array | 是 | 当前空格自己的单选选项组 |
 
-`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。语言分析直接定位题目中的原始文本。
+`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。学生的疑问标记与学习批注定位题目中的原始文本，见 [marking-annotation](../marking-annotation.md)。
 
 ## 题型内校验规则
 

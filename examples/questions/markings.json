@@ -1,18 +1,6 @@
-[
-  {
-    "path": "source_material.text",
-    "context": "Our plane took off before sunrise.",
-    "selection": ["took off"],
-    "question": "这里的 took off 是什么意思？"
-  },
-  {
-    "path": "source_material.text",
-    "context": "I gave the plan up after checking the weather.",
-    "question": "整句理解不清楚，不确定应该从哪里分析。"
-  },
-  {
-    "path": "source_material.text",
-    "context": "We ran into heavy traffic on the way to the hotel.",
-    "selection": ["ran into"]
-  }
-]
+{
+  "path": "source_material.text",
+  "context": "Our plane took off before sunrise.",
+  "selection": ["took off"],
+  "question": "这里的 took off 是什么意思？"
+}

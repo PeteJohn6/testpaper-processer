@@ -6,13 +6,17 @@ This file is the entry point for code agents working in this repository. It list
 
 Module architecture documents describe responsibilities, design principles, asset organization, validation, and editing workflows. Keep those details in the corresponding architecture document rather than duplicating them here.
 
+## Database Toolkit
+
+Use Prisma as the project's database toolkit.
+
 ## Modules
 
 The project currently has one module.
 
 ### Question Data Model
 
-Defines the data model for English exam questions, including reusable questions, question types, shared components, container placement such as `exam_paper`, answer explanations, and language analysis. These are parts of this module, not separate modules.
+Defines the domain models and database mappings for reusable questions, question containers, student markings and annotations, and student notes. Question types, shared components, and answer explanations are parts of this module, not separate modules.
 
 Architecture: [docs/questions/architecture.md](docs/questions/architecture.md).
 

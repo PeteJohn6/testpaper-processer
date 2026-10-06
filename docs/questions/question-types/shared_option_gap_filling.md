@@ -1,6 +1,6 @@
 # 七选五 / 共享选项补全：`shared_option_gap_filling`
 
-本文档定义 `type = shared_option_gap_filling` 对应的 `content`。题目顶层字段见 [题目模型](../../question.md)。
+本文档定义 `type = shared_option_gap_filling` 对应的 `content`。题目顶层字段见 [题目模型](../question.md)。
 
 ## 适用范围
 
@@ -16,7 +16,7 @@
 
 ## 结构示例
 
-[设计案例 `shared_option_gap_filling`](../../../../examples/questions/shared_option_gap_filling.json)。
+[设计案例 `shared_option_gap_filling`](../../../examples/questions/question-type/shared_option_gap_filling.json)。
 
 ## `content` 字段
 
@@ -32,7 +32,7 @@
 
 每个空格都使用完整的 `option_bank`，不单独声明允许使用的选项标签。`items[]` 直接保存 ID 字符串，不包装为对象。
 
-`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。语言分析直接定位题目中的原始文本。
+`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。学生的疑问标记与学习批注定位题目中的原始文本，见 [marking-annotation](../marking-annotation.md)。
 
 ## 题型内校验规则
 

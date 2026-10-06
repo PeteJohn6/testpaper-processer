@@ -1,47 +1,7 @@
-[
-  {
-    "path": "source_material.text",
-    "context": "Our plane took off before sunrise.",
-    "match": ["took off"],
-    "note_ref": "note_take_off.departure",
-    "explanation": "这里指去程飞机在日出前起飞；took 是 take 的过去式。",
-    "marking_id": "mark_departure"
-  },
-  {
-    "path": "source_material.text",
-    "context": "The return flight took off at noon.",
-    "match": ["took off"],
-    "note_ref": "note_take_off.departure",
-    "explanation": "这里指返程飞机在中午起飞。"
-  },
-  {
-    "path": "source_material.text",
-    "context": "When we arrived, Mia took off her coat.",
-    "match": ["took off"],
-    "note_ref": "note_take_off.remove_clothing",
-    "explanation": "这里指 Mia 脱下外套。"
-  },
-  {
-    "path": "source_material.text",
-    "context": "Heavy traffic poses a serious threat to our schedule.",
-    "match": ["poses a serious threat"],
-    "note_ref": "note_pose_threat.present_danger",
-    "explanation": "这里表示交通拥堵对行程安排构成严重威胁；serious 修饰 threat，强调威胁的程度。"
-  },
-  {
-    "path": "source_material.text",
-    "context": "I gave the plan up after checking the weather.",
-    "match": ["gave", "up"],
-    "note_ref": "note_give_up.abandon_plan",
-    "explanation": "这里指放弃计划，宾语 the plan 位于 gave 与 up 之间。",
-    "marking_id": "mark_plan_sentence"
-  },
-  {
-    "path": "source_material.text",
-    "context": "I gave the plan up after checking the weather.",
-    "match": ["after checking the weather"],
-    "note_ref": "note_after_doing.sequence",
-    "explanation": "这里表示先查看天气，再放弃计划；checking the weather 的执行者也是 I。",
-    "marking_id": "mark_plan_sentence"
-  }
-]
+{
+  "path": "source_material.text",
+  "context": "Our plane took off before sunrise.",
+  "match": ["took off"],
+  "note_ref": "note_take_off.departure",
+  "explanation": "这里指去程飞机在日出前起飞；took 是 take 的过去式。"
+}

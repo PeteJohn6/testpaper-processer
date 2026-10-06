@@ -1,6 +1,6 @@
 {
-  "id": "q-travel-annotations",
   "type": "source_based_single_choice",
+  "metadata": {},
   "content": {
     "instruction": "Read the passage and choose the best answer.",
     "source_material": {
@@ -11,10 +11,22 @@
         "id": "travel_departure",
         "stem": "When did the first flight depart?",
         "options": [
-          { "label": "A", "content": "Before sunrise." },
-          { "label": "B", "content": "At noon." },
-          { "label": "C", "content": "In the afternoon." },
-          { "label": "D", "content": "After sunset." }
+          {
+            "label": "A",
+            "content": "Before sunrise."
+          },
+          {
+            "label": "B",
+            "content": "At noon."
+          },
+          {
+            "label": "C",
+            "content": "In the afternoon."
+          },
+          {
+            "label": "D",
+            "content": "After sunset."
+          }
         ]
       }
     ]

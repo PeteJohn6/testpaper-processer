@@ -1,6 +1,6 @@
 # 普通单选题：`single_choice`
 
-本文档定义 `type = single_choice` 对应的 `content`。题目顶层字段见 [题目模型](../../question.md)。
+本文档定义 `type = single_choice` 对应的 `content`。题目顶层字段见 [题目模型](../question.md)。
 
 ## 适用范围
 
@@ -16,9 +16,9 @@
 
 ## 结构示例
 
-[设计案例 `single_choice`](../../../../examples/questions/single_choice.json)。
+[设计案例 `single_choice`](../../../examples/questions/question-type/single_choice.json)。
 
-`content.options` 使用 [`single_select_options`](../components.md#single_select_options) 组件。
+`content.options` 使用 [`single_select_options`](components.md#single_select_options) 组件。
 
 ## `content` 字段
 

@@ -1,65 +1,53 @@
-# Question 数据模型架构
+# Question 模块架构
 
 ## 范围与文档职责
 
-`docs/questions/` 与 `examples/questions/` 共同定义设计。文档说明领域含义、规则与取舍；examples 用最小数据案例固定模型的表达方式和边界。IR 是其中可机器判定规则的形式化实现。
+本模块的领域设计分为四部分：`question | container | marking & annotation | note`。`docs/questions/` 说明职责、字段、关系和规则；`examples/questions/` 用具体 JSON 展示设计。每份同名对象文档分别说明领域设计、数据库表和字段映射，避免把展示形式当成存储结构。
 
-本文概述领域模型与数据库设计的边界，提供文档导航、目录约定和编辑流程；不重复各对象的字段契约或数据库的详细存储结构。
+本文提供模型关系与四张表的概览。student 身份由模块外部提供，本模块使用 `student_id` 关联学生，不在这里设计 student 表。
 
-本次整理只调整文档结构，既有内容尚未按新方案完整重写。新建立的对象文档标明待补充范围，迁移的语言分析与 token 定位说明标明既有状态；不以新案例自动替换这些契约。
+## 领域模型与关系
 
-## 领域模型概览
+| 模型 | 职责 | 归属 | 详细文档 |
+| --- | --- | --- | --- |
+| question | 可复用题目、题型正文与作答点 | 共享题库内容 | [question](question.md) |
+| container | 组织 question 的章节、顺序及类型特有信息 | 共享组织内容 | [container](container.md) |
+| marking & annotation | marking 记录疑问；annotation 将已识别的学习点对应到原文 | 同时关联 student 与 question | [marking-annotation](marking-annotation.md) |
+| note | 可脱离原文保存的学习笔记，逐步整理表达及其义项 | 关联 student | [note](note.md) |
 
-| 对象或组成 | 职责 | 详细文档 |
-| --- | --- | --- |
-| question | 可复用题目、题型内容与作答点 | [题目](question.md) |
-| container | 组织内容、层级与展示顺序；exam_paper 定义试卷计分 | [试卷容器](containers/exam_paper.md) |
-| marking | 表达原文中的疑问范围 | [疑问标记](marking.md) |
-| annotation | 表达学习点与原文的对应及语境解释 | [学习批注](annotation.md) |
-| note | 保存可独立学习的笔记内容与义项 | [学习笔记](note.md) |
-| 文本定位 | marking 与 annotation 共用的原文定位约定 | [文本定位](text_location.md) |
-| 共享组件 | 跨题型的可复用内容结构 | [题型组件](question/components.md) |
+container 通过有序题目 ID 引用共享 question 正文。一道 question 可以出现在多个 container 中，同一 container 也可以按其类型规则多次引用同一道题。
 
-题目由容器组织，疑问标记和学习批注与题目关联，学习批注连接笔记内容。对象职责及领域关系由对应文档定义，不因某种 JSON 表达省略关联字段而消失。
+question 上可以有多条 marking 和 annotation。它们归属于具体 student，保存在该学生的学习记录中；不同 student 在同一道题上的疑问、批注和关联笔记可以不同。读取某学生的题目学习内容，需要同时指定 `student_id` 与 `question_id`。
 
-## 数据库设计概览
+annotation 引用同一 student 的 note，并选择其中一个具体义项用于原文展示。一份 note 可以被多处 annotation 引用，也可以独立保存和展示。
 
-题目、标记、批注、笔记和容器分别保存自身内容，数据库维护记录身份与关联。完整视图通过读取关联数据组装，不是另一份独立维护的内容源。
+义项是 note 的内部内容，保存在 `senses[]` 数组中，每项通过稳定的 `id` 标识。annotation 使用 `note_ref = note_id.sense_id`，在当前学生范围内定位笔记及所选义项。内部身份、投影与引用维护规则见 [note](note.md#义项身份与投影)。
 
-独立保存不要求一对象一表。领域身份、数据库主键和展示位置分别承担不同职责；具体映射由 [数据库设计](database.md) 说明，不在领域文档中规定表结构。
+一个 marking 对象表示一处疑问，一个 annotation 对象表示一个学习点，两类对象分别创建和维护。一名学生在一道题上的学习内容保存为一个包含 marking 数组和 annotation 数组的 JSON 对象。一个整句疑问可以涉及多个独立学习点，每个学习点由一个 annotation 对象表达。
 
-## 目录边界
+类型内容见 [题型索引](question.md#题型索引)、[共享组件](question-types/components.md) 与 [exam_paper](containers-types.md/exam_paper.md)。原文匹配规则集中在 [marking-annotation](marking-annotation.md#原文定位)。
 
-- `docs/questions/`：设计说明，通过链接引用案例。
-- `examples/questions/`：纯设计数据案例；所有文件直接平铺在该目录下，不设子文件夹。文件名使用 snake_case，以题型或对象命名；同类变体增加内容后缀，例如在确有同类变体时使用内容名称。文件名不使用试卷题号或无含义的序号，题目 ID 保留在数据中。
-- `schema/ir/`：结构契约与可复用片段入口。
-- `tools/validate_examples.py`：结构检查及可复用的语义检查函数。
-- `tests/`：直接读取案例，在测试代码中表达检查入口和断言。
+## 四张数据库表
 
-examples 中新增案例应能说明具体设计规则，用尽可能少的数据表达；跨对象规则可以使用小型组合案例。
+| 表 | 一行表示什么 | 主键 | 主要关系 |
+| --- | --- | --- | --- |
+| question | 一道独立题目 | `id` | 被 container 和学生学习记录引用 |
+| container | 一个组织题目的容器 | `id` | 类型内容中的 question ID 引用 |
+| marking_annotation | 一名学生在一道题上的完整学习内容，包含 marking 与 annotation 两个数组 | `(student_id, question_id)` | 外部 student 与共享 question |
+| note | 一名学生的一份笔记 | `(student_id, id)` | student 归属；供 annotation 引用 |
 
-## 验证边界
+marking_annotation.content JSON 列保存包含 marking 数组和 annotation 数组的完整对象，整行由 student_id 与 question_id 确定。数组条目保存领域对象的字段，annotation.note_ref 由领域逻辑在当前学生范围内解析。题型内容、容器章节和笔记义项同样使用 JSON 列。
 
-测试直接复用 examples 中现有的设计案例，检查逻辑放在 Python 中，需要时添加具体断言，不把测试元信息写入案例数据。仅在实际出现错误接受的失败时，针对该失败补充反例；不预先构造假想反例，也不恢复已删除的反例。
+表字段采用通用 `TEXT`、`JSON`、`TIMESTAMP` 类型表达逻辑设计，具体数据库可采用对应原生类型。时间字段作为存储元数据，由数据库或写入服务维护。四张表的完整字段与约束分别放在同名对象文档中，定义本模块的存储契约。
 
-本地运行 `uv run pytest`。测试直接选择已有 Schema 入口或调用语义函数；检查 JSON、Schema 合法性、本地引用及规则边界。不维护清单驱动的独立命令或严格覆盖模式。
+question、container 与 note 的记录身份由存储或读取上下文提供，内容 JSON 保存各自的领域字段。
 
-既有材料、语言分析与 token 检查的说明保留在 [note](note.md) 和 [文本定位](text_location.md) 中。
+两个学生可以使用相同的笔记局部 ID，实际笔记身份由 student_id + id 确定；note_ref 在当前学生范围内解析。marking 和 annotation 的归属由所在记录的 student_id 与 question_id 提供。
 
-语义函数提供题目引用、作答点数量计分、非均分编号与总分、占位符、选项标签、字数边界、解析引用与 token 区间检查。非均分卷面编号与作答点的对应关系尚未定义。具体检查由测试调用，无注册清单。
+## 目录与修改边界
 
+- `docs/questions/`：四份对象文档及 architecture；题型细节在 `question-types/`，容器类型细节在 `containers-types.md/`。
+- `examples/questions/`：对象及组合案例；题型内容案例在 `question-type/`，容器类型案例在 `container-type/`。案例只保存领域数据，不加入测试注册信息。
+- `schema/ir/`、`tools/`、`tests/`：现有形式化实现与检查。它们尚未全部迁移到本文的学生归属、文本匹配及四表设计，不能据此声称新契约已实现。
 
-## 变更与冲突处理
-
-1. 阅读关联设计与案例，明确规则和边界。
-2. 用最小设计案例表达变更，同步设计说明；反例仅针对实际出现的失败补充。
-3. 修改 Schema 或语义实现，为需要固定的行为添加直接测试。
-4. 运行相关检查，区分设计判定、实现缺口和测试覆盖范围。
-
-遇到冲突应调查关联设计与案例，判断契约过严、检查遗漏、案例错误或设计歧义，不默认修改 example 迎合 Schema。设计有效性与实现覆盖分别说明。
-
-## 后续 judge（尚未启用）
-
-本次不接入模型或 judge 门禁。未来输入包括关联文档、案例、Schema、语义实现和确定性报告，记录提交标识与实际输入内容摘要。
-
-输出需包含输入版本、遗漏或过度限制、语义冲突或歧义、设计与实现双方依据及审阅状态。明确冲突阻断变更，歧义由人工审阅，已知缺口单独说明；模型不自动改写设计预期。
+修改时先确定领域含义与案例，再同步同名文档的字段、存储映射和约束。发现例子、文档或实现冲突，应明确是设计变化、案例遗漏还是实现尚未迁移，避免用旧检查反向决定领域对象的边界。

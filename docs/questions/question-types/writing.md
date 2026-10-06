@@ -1,6 +1,6 @@
 # 写作题：`writing`
 
-本文档定义 `type = writing` 对应的 `content`。题目顶层字段见 [题目模型](../../question.md)。
+本文档定义 `type = writing` 对应的 `content`。题目顶层字段见 [题目模型](../question.md)。
 
 ## 适用范围
 
@@ -17,7 +17,7 @@
 
 应用文写作：
 
-[设计案例 `writing`](../../../../examples/questions/writing.json)。
+[设计案例 `writing`](../../../examples/questions/question-type/writing.json)。
 
 当前保留的案例展示应用文写作，尚无独立的读后续写案例。
 
@@ -32,7 +32,7 @@
 | `continuation_prompts` | array | 否 | 读后续写的段落开头语 |
 | `answer_constraints` | object | 否 | 字数、语言、格式、段落数量等限制 |
 
-`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。语言分析直接定位题目中的原始文本。
+`content.source_material` 保存必需的 `text` 与可选的 `title`。材料归属于当前 question，不保存独立材料 ID 或预切分片段。学生的疑问标记与学习批注定位题目中的原始文本，见 [marking-annotation](../marking-annotation.md)。
 
 ## 题型内校验规则
 

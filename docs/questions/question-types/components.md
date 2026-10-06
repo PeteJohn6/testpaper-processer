@@ -10,7 +10,7 @@
 
 ### 推荐结构
 
-选项集合见 [完整单选题案例](../../../examples/questions/single_choice.json) 的 `content.options`。
+选项集合见 [单选题 content 案例](../../../examples/questions/question-type/single_choice.json) 的 options。
 
 ### 字段说明
 
