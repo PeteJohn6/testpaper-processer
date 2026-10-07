@@ -12,3 +12,6 @@ generated/
 *.db-*
 
 /generated/prisma
+
+# Keep versioned Prisma migrations even when global ignores exclude SQL.
+!prisma/migrations/**/migration.sql

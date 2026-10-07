@@ -1,10 +1,10 @@
 # Prisma 开发指南
 
-Prisma 实现 [Question 模块架构](questions/architecture.md) 定义的存储契约，本文说明其开发流程与维护规则。
+Prisma 实现 [Question 模块架构](questions/architecture.md) 与 [Student 模型](student.md) 定义的存储契约，本文说明其开发流程与维护规则。
 
 ## 本地开发
 
-`prisma/schema.prisma` 使用 Prisma 定义四张数据库表；`prisma/migrations/` 保存版本化迁移。当前本地数据库使用 SQLite，连接由根目录 `prisma7.config.ts` 与 `DATABASE_URL` 配置。
+`prisma/schema.prisma` 使用 Prisma 定义 student、question、container、marking_annotation 与 note 五张数据库表；`prisma/migrations/` 保存版本化迁移。当前本地数据库使用 SQLite，连接由根目录 `prisma7.config.ts` 与 `DATABASE_URL` 配置。
 
 首次使用将 `.env.example` 复制为 `.env`，然后执行 `npm run db:deploy` 和 `npm run db:generate`。从项目根目录执行命令，默认 `DATABASE_URL="file:./dev.db"` 对应根目录的 `dev.db`；本地数据库、环境文件和生成的 Client 不提交到版本库。现有 Python 检查继续由 uv 管理。
 

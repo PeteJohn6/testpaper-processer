@@ -14,7 +14,13 @@ Development and maintenance: [docs/prisma-rule.md](docs/prisma-rule.md).
 
 ## Modules
 
-The project currently has one module.
+The project currently has two modules.
+
+### Student Data Model
+
+Defines student identity, name, nickname, and the corresponding database table.
+
+Architecture and field definitions: [docs/student.md](docs/student.md).
 
 ### Question Data Model
 

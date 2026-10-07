@@ -27,6 +27,14 @@ enum NoteType {
   collocation
 }
 
+model Student {
+  id       String @id
+  name     String
+  nickName String @map("nick_name")
+
+  @@map("student")
+}
+
 model Question {
   id                 String              @id
   type               QuestionType
