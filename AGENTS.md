@@ -10,6 +10,8 @@ Module architecture documents describe domain responsibilities, design principle
 
 Use Prisma as the project's database toolkit.
 
+Development and maintenance: [docs/prisma-rule.md](docs/prisma-rule.md).
+
 ## Modules
 
 The project currently has one module.

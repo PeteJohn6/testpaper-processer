@@ -3,3 +3,12 @@ __pycache__/
 .pytest_cache/
 .venv/
 .tree
+node_modules/
+generated/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+
+/generated/prisma

@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum QuestionType {
+  single_choice
+  source_based_single_choice
+  blank_choice
+  shared_option_gap_filling
+  grammar_gap
+  short_answer
+  writing
+}
+
+enum ContainerType {
+  exam_paper
+}
+
+enum NoteType {
+  vocabulary
+  phrase
+  collocation
+}
+
+model Question {
+  id                 String              @id
+  type               QuestionType
+  metadata           Json?
+  content            Json
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+  markingAnnotations MarkingAnnotation[]
+
+  @@index([type])
+  @@map("question")
+}
+
+model Container {
+  id        String        @id
+  type      ContainerType
+  metadata  Json?
+  content   Json
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  @@index([type])
+  @@map("container")
+}
+
+model MarkingAnnotation {
+  studentId  String   @map("student_id")
+  questionId String   @map("question_id")
+  content    Json
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@id([studentId, questionId])
+  @@index([questionId])
+  @@map("marking_annotation")
+}
+
+model Note {
+  studentId String   @map("student_id")
+  id        String
+  type      NoteType
+  text      String
+  senses    Json
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@id([studentId, id])
+  @@index([studentId, type, text])
+  @@map("note")
+}
