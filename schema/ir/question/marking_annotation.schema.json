@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Marking and Annotation Content IR",
+  "description": "Complete marking_annotation.content for one student and one question. Both identities belong to the storage or read context.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["marking", "annotation"],
+  "properties": {
+    "marking": {
+      "type": "array",
+      "items": { "$ref": "marking.schema.json" }
+    },
+    "annotation": {
+      "type": "array",
+      "items": { "$ref": "annotation.schema.json" }
+    }
+  }
+}

@@ -31,9 +31,9 @@ note
 
 上述字符串均非空。可选字段缺省时省略，不用空字符串占位。当前只固定上述三类表达对象及义项级字段，不扩展完整知识库、词典条目或句子分析模型。
 
-案例见 [take off](../../examples/questions/note_phrase_take_off.json)、[give up](../../examples/questions/note_phrase_give_up.json)、[after doing](../../examples/questions/note_phrase_after_doing.json) 与 [pose a threat](../../examples/questions/note_collocation_pose_threat.json)。内容 JSON 不保存顶层 note id 或 student_id；它们由存储或读取上下文提供。内部 senses[].id 是路径定位所需的义项标识，继续保留。
+案例见 [after doing](../../examples/questions/note_after_doing.json) 与 [pose a threat](../../examples/questions/note_pose_threat.json)。
 
-这些内容案例分别使用上下文中的 note_take_off、note_give_up、note_after_doing、note_pose_threat 作为笔记记录 ID，供 annotation.note_ref 解析。案例文件名不充当数据库主键。
+这两个案例的笔记记录 ID 分别为上下文提供的 note_after_doing 与 note_pose_threat，供 annotation.note_ref 解析。
 
 ## 义项身份与投影
 

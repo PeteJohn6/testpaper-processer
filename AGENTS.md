@@ -4,7 +4,7 @@
 
 This file is the entry point for code agents working in this repository. It lists the project's main modules and directs agents to their architecture documentation under `docs/`.
 
-Module architecture documents describe responsibilities, design principles, asset organization, validation, and editing workflows. Keep those details in the corresponding architecture document rather than duplicating them here.
+Module architecture documents describe domain responsibilities, design principles, model relationships, and storage and validation responsibilities. This file describes project navigation, editing workflows, and development checks.
 
 ## Database Toolkit
 
@@ -22,15 +22,26 @@ Architecture: [docs/questions/architecture.md](docs/questions/architecture.md).
 
 Relevant paths:
 
-- `docs/questions/`: model design documents.
-- `examples/questions/`: design examples.
+- `docs/questions/`: model design documents; question types are under `question-types/`, container types under `containers-types.md/`.
+- `examples/questions/`: domain design examples; question content cases are under `question-type/`, container cases under `container-type/`.
 - `schema/ir/`: machine-readable structure checks.
-- `tests/`: automated checks that reuse design examples.
-- `tools/`: deterministic example validation.
+- `hack/`: development guard scripts.
+- `tools/`: runtime JSON validation tools; usage and Schema entries are documented in [tools/README.md](tools/README.md).
 
 ## Working in a Module
 
-1. Read the module's architecture document before making changes.
-2. Use that document to locate the relevant design, examples, implementation, and checks.
-3. Follow the user's current instructions when they change an existing architecture rule.
-4. When adding a module, add its purpose and architecture link here; document its details under `docs/`.
+1. Read the module architecture and relevant object or type documents before making changes.
+2. Determine the intended domain rules from docs and examples, then synchronize IR and implementation. Follow the user's current instructions when adjusting design.
+3. Keep field definitions, storage mappings, and constraints in the corresponding object documents. Examples contain domain data; Example-to-type mappings belong in the development guard; Schema entries are documented in the tool documentation.
+4. Run the applicable development checks below before completing changes.
+5. When adding a module, add its purpose and architecture link here; document its design under `docs/`.
+
+## Development Checks
+
+[IR guard](hack/check_ir.py) uses the checked-in examples to check IR against the design, and checks document links. Each example is validated independently by its mapped primitive type. It reports checked examples and validation errors. Errors produce a nonzero exit code.
+
+```bash
+uv run python hack/check_ir.py
+```
+
+Development guards belong in `hack/`; runtime tools belong in `tools/`. Tool parameters and usage belong in the tool documentation.

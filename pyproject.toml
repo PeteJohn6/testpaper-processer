@@ -6,11 +6,12 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "check-jsonschema>=0.37.1",
+    "jsonschema>=4.23.0",
+    "referencing>=0.35.1",
 ]
 
 [dependency-groups]
 dev = [
-    "jsonschema>=4.23.0",
     "pytest>=8.0.0",
 ]
 

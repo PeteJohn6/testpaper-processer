@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Container IR",
+  "description": "Shared container content. Container identity is supplied by storage or read context. exam_paper requires metadata and references questions by stable ID.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "metadata", "content"],
+  "properties": {
+    "type": { "const": "exam_paper" },
+    "metadata": { "$ref": "common.schema.json#/$defs/metadata" },
+    "content": {
+      "$ref": "exam_paper.schema.json#/$defs/exam_paper_content",
+      "unevaluatedProperties": false
+    }
+  }
+}

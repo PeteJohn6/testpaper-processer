@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Question IR",
-  "description": "Independent question entity with id, type, optional metadata, and content defined by the selected question type. Type-specific Schema entry points validate content objects directly.",
+  "description": "Shared question content with type, optional metadata, and type-specific content. question_id is supplied by storage or read context, not by this JSON object.",
   "$ref": "#/$defs/question",
   "$defs": {
     "question_type": {
@@ -28,9 +28,8 @@
     "question": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "type", "content"],
+      "required": ["type", "content"],
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/non_empty_string" },
         "type": { "$ref": "#/$defs/question_type" },
         "metadata": { "$ref": "#/$defs/question_metadata" },
         "content": { "type": "object" }

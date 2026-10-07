@@ -7,6 +7,15 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["instruction", "writing_task_type"],
+      "allOf": [
+        {
+          "if": {
+            "properties": { "writing_task_type": { "const": "continuation_writing" } },
+            "required": ["writing_task_type"]
+          },
+          "then": { "required": ["source_material", "continuation_prompts"] }
+        }
+      ],
       "properties": {
         "instruction": { "$ref": "../common.schema.json#/$defs/non_empty_string" },
         "writing_task_type": { "$ref": "../common.schema.json#/$defs/non_empty_string" },

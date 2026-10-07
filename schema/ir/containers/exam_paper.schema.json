@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Exam Paper IR",
-  "description": "JSON Schema entry point and container structure definitions for the Exam Paper IR described by docs/questions/containers/exam_paper.md and linked question documents.",
+  "description": "Legacy exam_paper import wrapper described by docs/questions/containers-types.md/exam_paper.md. Generic containers use container.schema.json; exam_paper_content defines their content without metadata.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,17 +14,27 @@
   },
   "$defs": {
     "exam_paper": {
+      "allOf": [
+        { "$ref": "#/$defs/exam_paper_fields" }
+      ],
       "type": "object",
-      "additionalProperties": false,
+      "required": ["metadata"],
+      "properties": {
+        "metadata": { "$ref": "common.schema.json#/$defs/metadata" }
+      },
+      "unevaluatedProperties": false
+    },
+    "exam_paper_content": {
+      "$ref": "#/$defs/exam_paper_fields",
+      "unevaluatedProperties": false
+    },
+    "exam_paper_fields": {
+      "type": "object",
       "required": [
-        "metadata",
         "notices",
         "sections"
       ],
       "properties": {
-        "metadata": {
-          "$ref": "common.schema.json#/$defs/metadata"
-        },
         "notices": {
           "type": "string"
         },

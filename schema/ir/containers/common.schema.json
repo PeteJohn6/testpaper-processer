@@ -68,13 +68,12 @@
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
-                  "number",
+                  "question_id",
                   "score"
                 ],
                 "properties": {
-                  "number": {
-                    "$ref": "#/$defs/question_number"
-                  },
+                  "question_id": { "$ref": "#/$defs/non_empty_string" },
+                  "item_id": { "$ref": "../question/common.schema.json#/$defs/item_id" },
                   "score": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -98,10 +97,6 @@
           }
         }
       ]
-    },
-    "question_number": {
-      "type": "integer",
-      "minimum": 1
     }
   }
 }

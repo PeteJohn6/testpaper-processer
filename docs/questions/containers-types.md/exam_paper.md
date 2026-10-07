@@ -86,14 +86,3 @@ container（type = exam_paper）
 exam_paper 使用 container 表，不另建试卷表或章节表。container.type 固定为 exam_paper；metadata 保存试卷元信息；content 保存 notices、sections、小节计分与 question ID 数组。数组顺序与重复引用原样保存，题目正文从 question 表读取。
 
 题目引用位于 JSON，写入层负责题目存在性和计分一致性；数据库不会自动对每个题目 ID 建立外键。通用表字段及 JSON 映射见 [container](../container.md#数据库表container)。
-
-## 7. 既有形式化实现边界
-
-- `schema/ir/containers/exam_paper.schema.json`：根对象、章节及题目 ID 数组。
-- `schema/ir/containers/common.schema.json`：元信息和计分规则。
-- `schema/ir/question/question.schema.json`：独立 `question` 与题型分发。
-- `schema/ir/question/question-types/*.schema.json`：各题型的内容。
-
-这些入口仍使用既有 exam_paper 包装，尚未全部迁移到通用 container 对象或本文的数据库映射，不能将其结果等同于新模型已实现。题目存在性、作答点数量和计分一致性仍是领域规则；缺少被引用正文时，不能声称已核对计分。
-
-设计与实现发生冲突时，应调查关联规则和案例，再同步修改文档、examples、Schema 和测试。

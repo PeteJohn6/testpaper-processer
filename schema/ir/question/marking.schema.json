@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Marking IR",
+  "description": "One student's question about original text. student_id and question_id are supplied by the containing record.",
+  "$ref": "#/$defs/marking",
+  "$defs": {
+    "text_path": {
+      "type": "string",
+      "pattern": "^[^.\\[\\]]+(?:\\[(?:0|[1-9][0-9]*)\\]|\\.[^.\\[\\]]+)*$",
+      "description": "Object fields and zero-based array indices relative to question.content; the final value must be a string."
+    },
+    "fragments": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/non_empty_string" },
+      "$comment": "Each fragment must match exactly once in context. Fragments are ordered, disjoint and nonadjacent; enforce with semantic checks."
+    },
+    "marking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "context"],
+      "properties": {
+        "path": { "$ref": "#/$defs/text_path" },
+        "context": { "$ref": "common.schema.json#/$defs/non_empty_string" },
+        "selection": { "$ref": "#/$defs/fragments" },
+        "question": { "$ref": "common.schema.json#/$defs/non_empty_string" }
+      }
+    }
+  }
+}

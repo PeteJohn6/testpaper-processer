@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Annotation IR",
+  "description": "One learning point in original text, referencing one sense of a note owned by the current student.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["path", "context", "match", "note_ref"],
+  "properties": {
+    "path": { "$ref": "marking.schema.json#/$defs/text_path" },
+    "context": { "$ref": "common.schema.json#/$defs/non_empty_string" },
+    "match": { "$ref": "marking.schema.json#/$defs/fragments" },
+    "note_ref": {
+      "type": "string",
+      "pattern": "^[^.]+\\.[^.]+$",
+      "$comment": "Resolve note_id.sense_id only within the current student; note and sense IDs contain no dots."
+    },
+    "explanation": { "$ref": "common.schema.json#/$defs/non_empty_string" }
+  }
+}
